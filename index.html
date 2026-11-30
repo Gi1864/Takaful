@@ -1,1614 +1,517 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohalla Mitra — National Baitul Maal & Haqdar Network</title>
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS -->
+  <title>Mohalla Mitra — National Baitul Maal &amp; Community Directory</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            emerald: {
-              850: '#064E3B',
-              900: '#022C22',
-              950: '#011C16',
-            },
-            amber: {
-              550: '#D97706',
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #F8FAFC;
-      color: #0F172A;
-    }
-    .tab-active {
-      background-color: #064E3B;
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.2);
-    }
-    .tab-inactive {
-      color: #334155;
-      background-color: transparent;
-    }
-    .tab-inactive:hover {
-      background-color: #ECFDF5;
-      color: #064E3B;
-    }
-    /* Custom Range Slider */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 8px;
-      border-radius: 999px;
-      background: #E2E8F0;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      margin-top: -5px;
-      background-color: #064E3B;
-      height: 18px;
-      width: 18px;
-      border-radius: 50%;
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    }
-    .fade-in {
-      animation: fadeIn 0.28s ease-out forwards;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-850 selection:text-white">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
-  <!-- Toast Notification Banner (Replaces alert()) -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <!-- Top Utility Strip -->
-  <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-800/60">
+  <!-- Top Emergency & National Helpline Banner -->
+  <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-800">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-        <span class="inline-flex items-center gap-1.5 font-medium text-amber-400">
-          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          Hub-and-Spoke Civic Network
+        <span class="inline-flex items-center gap-1.5 font-semibold text-amber-300">
+          <span class="w-2 h-2 rounded-full bg-amber-400 pulse-dot"></span>
+          24/7 Legal &amp; Crisis SOS Helpline: 1800-890-7860
         </span>
-        <span class="hidden sm:inline text-emerald-400">|</span>
-        <span class="hidden sm:inline">Section 8 Compliant • 100% Zakat Segregation • Zero Cash Handling</span>
+        <span class="hidden md:inline text-emerald-400">|</span>
+        <span class="hidden md:inline text-emerald-200">Section 8 National NGO &amp; Federated Mohalla Network</span>
       </div>
-      <div class="flex items-center gap-4">
-        <button onclick="switchTab('citizen')" class="text-red-300 hover:text-red-200 font-semibold flex items-center gap-1 transition">
-          <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
-          24/7 Legal SOS: 1800-890-7860
-        </button>
+      <div class="flex items-center gap-3">
+        <span class="text-emerald-300 text-[11px]"><i class="fa-solid fa-database mr-1"></i>Local Browser Storage Active</span>
+        <button onclick="resetDemoData()" class="text-[11px] underline text-emerald-300 hover:text-white transition">Reset Demo Data</button>
       </div>
     </div>
   </div>
 
-  <!-- Main Sticky Navigation Header -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+  <!-- Main Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
-        <!-- Brand Logo -->
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('overview')">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-850 to-emerald-700 flex items-center justify-center text-white shadow-md border border-emerald-600/30">
-              <i data-lucide="landmark" class="w-6 h-6 text-amber-400"></i>
-            </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">Mohalla Mitra</span>
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">India</span>
-              </div>
-              <p class="text-xs text-slate-500 font-medium">National Baitul Maal & Haqdar Network</p>
-            </div>
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('communities')">
+          <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-md">
+            <i class="fa-solid fa-mosque text-lg"></i>
           </div>
-
-          <!-- Quick SOS Pill on Mobile -->
-          <button onclick="switchTab('citizen')" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold">
-            <i data-lucide="siren" class="w-4 h-4"></i> SOS
-          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Mohalla Mitra</h1>
+              <span class="text-[11px] font-semibold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">National Network</span>
+            </div>
+            <p class="text-xs text-slate-500">Federated Baitul Maal, Volunteer Rosters, Govt Schemes &amp; Legal Aid</p>
+          </div>
         </div>
 
         <!-- Navigation Tabs -->
-        <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" aria-label="Main Navigation">
-          <button id="nav-overview" onclick="switchTab('overview')" class="tab-active flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
-            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-            Overview & Impact
+        <nav class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <button onclick="switchTab('communities')" id="tab-communities" class="nav-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-emerald-700 text-white shadow-sm">
+            <i class="fa-solid fa-people-roof"></i>
+            <span>Community Accounts</span>
           </button>
-          <button id="nav-intake" onclick="switchTab('intake')" class="tab-inactive flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
-            <i data-lucide="file-plus-2" class="w-4 h-4"></i>
-            Fellow Intake Portal
-            <span id="nav-case-badge" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500 text-white font-bold">5</span>
+          <button onclick="switchTab('overview')" id="tab-overview" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition flex items-center gap-2">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>National Ledger</span>
           </button>
-          <button id="nav-scorecard" onclick="switchTab('scorecard')" class="tab-inactive flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
-            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-            Weekly Scorecard & Routine
-          </button>
-          <button id="nav-citizen" onclick="switchTab('citizen')" class="tab-inactive flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
-            <i data-lucide="life-buoy" class="w-4 h-4 text-amber-600"></i>
-            Citizen Help & Legal SOS
+          <button onclick="switchTab('citizen')" id="tab-citizen" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition flex items-center gap-2">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span>Schemes &amp; Legal SOS</span>
           </button>
         </nav>
       </div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT AREA -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-    <!-- =================================================================== -->
-    <!-- VIEW 1: OVERVIEW & IMPACT DASHBOARD                                 -->
-    <!-- =================================================================== -->
-    <section id="view-overview" class="space-y-8 fade-in">
-      <!-- Hero Banner -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-emerald-850 to-slate-900 text-white p-6 sm:p-10 lg:p-12 shadow-xl border border-emerald-700/40">
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-amber-300 text-xs font-semibold">
-              <i data-lucide="network" class="w-4 h-4"></i>
-              Grassroots-to-National Mutual Aid Infrastructure
+    <!-- ========================================================= -->
+    <!-- TAB 1: COMMUNITY ACCOUNTS DIRECTORY & ACCOUNT DETAIL VIEW -->
+    <!-- ========================================================= -->
+    <section id="view-communities" class="space-y-6">
+
+      <!-- DIRECTORY LIST VIEW -->
+      <div id="community-directory-view" class="space-y-6">
+        <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div class="max-w-2xl space-y-2">
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-white/15 text-emerald-100 px-3 py-1 rounded-full">
+                Mohalla-Level Federated Accounts
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-bold leading-tight">
+                Community Accounts &amp; Ground Teams
+              </h2>
+              <p class="text-emerald-100 text-sm leading-relaxed">
+                Open any Mohalla account to view its complete roster of 5–10+ community volunteers &amp; fellows (name, phone number, education qualification, designation) and manage the live Community Needs Desk.
+              </p>
             </div>
-            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-              Institutionalizing <span class="text-amber-400">Khidmat</span>, Welfare & Legal Protection in Every Mohalla.
-            </h1>
-            <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-2xl">
-              Connecting trained neighborhood <strong>Mohalla Mitra Fellows</strong> with <strong>District Legal & Medical Hubs</strong> and a <strong>National Section 8 NGO</strong>—delivering dignified Zakat relief, unlocking government entitlements, and providing rapid legal defense.
-            </p>
-            <div class="flex flex-wrap gap-3 pt-2">
-              <button onclick="switchTab('intake')" class="px-5 py-3 rounded-xl bg-amber-550 hover:bg-amber-600 text-white font-semibold text-sm shadow-lg shadow-amber-900/30 flex items-center gap-2 transition">
-                <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                Log a Mohalla Case
-              </button>
-              <button onclick="switchTab('citizen')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm flex items-center gap-2 transition">
-                <i data-lucide="shield-check" class="w-4 h-4 text-amber-300"></i>
-                Check Schemes / Legal SOS
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <button onclick="openNewCommunityModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+                <i class="fa-solid fa-plus"></i> Register New Mohalla Account
               </button>
             </div>
           </div>
+        </div>
 
-          <!-- Hub-and-Spoke Visual Diagram Card -->
-          <div class="lg:col-span-5 bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 space-y-4">
-            <div class="flex items-center justify-between border-b border-white/15 pb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">3-Tier Hub & Spoke Architecture</span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">Live Operating Model</span>
-            </div>
+        <!-- Global Summary Bar -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="directory-kpis"></div>
 
-            <!-- Tier 1 -->
-            <div class="flex items-start gap-3.5 p-3 rounded-xl bg-white/5 border border-white/10">
-              <div class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
-                <i data-lucide="users" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <h3 class="font-bold text-sm text-white">1. Mohalla Spokes (300–500 Households)</h3>
-                <p class="text-xs text-emerald-100/80 mt-0.5">Paid part-time Fellows + Masjid Welfare Committees conducting daily triage, Friday <em>Haqdar</em> desks & first-response evidence logs.</p>
-              </div>
-            </div>
-
-            <!-- Tier 2 -->
-            <div class="flex items-start gap-3.5 p-3 rounded-xl bg-white/5 border border-white/10">
-              <div class="w-9 h-9 rounded-lg bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
-                <i data-lucide="scale" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <h3 class="font-bold text-sm text-white">2. District Hubs (Panel Lawyers & Doctors)</h3>
-                <p class="text-xs text-emerald-100/80 mt-0.5">Verifies home visits, dispatches advocates to police stations/DLSA, and audits direct kirana/hospital payouts.</p>
-              </div>
-            </div>
-
-            <!-- Tier 3 -->
-            <div class="flex items-start gap-3.5 p-3 rounded-xl bg-white/5 border border-white/10">
-              <div class="w-9 h-9 rounded-lg bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0 mt-0.5">
-                <i data-lucide="building-2" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <h3 class="font-bold text-sm text-white">3. National NGO (Section 8 / 12A / 80G)</h3>
-                <p class="text-xs text-emerald-100/80 mt-0.5">Central Zakat & CSR treasury, encrypted case-management app, High Court/SC legal cell, and Fellow training academy.</p>
-              </div>
-            </div>
+        <!-- Search & Filter Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
+          <div class="relative w-full sm:w-96">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+            <input type="text" id="communitySearch" oninput="renderCommunityCards()" placeholder="Search Mohalla name, city, state, or Masjid..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none" />
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <select id="stateFilter" onchange="renderCommunityCards()" class="w-full sm:w-48 px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-emerald-600 outline-none">
+              <option value="ALL">All States / Regions</option>
+            </select>
           </div>
         </div>
+
+        <!-- Mohalla Account Cards Grid -->
+        <div id="community-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </div>
 
-      <!-- Live Interactive Impact Counters -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Active Mohallas</span>
-            <span class="p-2 rounded-lg bg-emerald-50 text-emerald-850"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
-          </div>
-          <div class="mt-3 flex items-baseline gap-2">
-            <span id="stat-mohallas" class="font-display text-3xl font-extrabold text-slate-900">142</span>
-            <span class="text-xs font-semibold text-emerald-700">+18 this quarter</span>
-          </div>
-          <p class="text-xs text-slate-500 mt-1">Across 24 districts in 9 states</p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Zakat Families</span>
-            <span class="p-2 rounded-lg bg-amber-50 text-amber-600"><i data-lucide="heart-handshake" class="w-4 h-4"></i></span>
-          </div>
-          <div class="mt-3 flex items-baseline gap-2">
-            <span id="stat-families" class="font-display text-3xl font-extrabold text-slate-900">3,840</span>
-            <span class="text-xs font-semibold text-emerald-700">100% Dignity</span>
-          </div>
-          <p class="text-xs text-slate-500 mt-1">Discreet ration, medical & fee aid</p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Schemes Unlocked</span>
-            <span class="p-2 rounded-lg bg-blue-50 text-blue-700"><i data-lucide="file-check-2" class="w-4 h-4"></i></span>
-          </div>
-          <div class="mt-3 flex items-baseline gap-2">
-            <span id="stat-schemes" class="font-display text-3xl font-extrabold text-slate-900">₹14.2 Cr</span>
-            <span class="text-xs font-semibold text-blue-700">6,190 cards</span>
-          </div>
-          <p class="text-xs text-slate-500 mt-1">Ayushman, NSP, Pensions & SVANidhi</p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Legal SOS Resolved</span>
-            <span class="p-2 rounded-lg bg-red-50 text-red-600"><i data-lucide="shield-alert" class="w-4 h-4"></i></span>
-          </div>
-          <div class="mt-3 flex items-baseline gap-2">
-            <span id="stat-legal" class="font-display text-3xl font-extrabold text-slate-900">318</span>
-            <span class="text-xs font-semibold text-red-600">&lt; 2 hr SLA</span>
-          </div>
-          <p class="text-xs text-slate-500 mt-1">Bail, Zero FIRs, DLSA & protection</p>
-        </div>
-
-        <div class="bg-emerald-900 text-white rounded-2xl p-5 border border-emerald-800 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-emerald-200 uppercase tracking-wider">Zakat Audit Score</span>
-            <span class="p-2 rounded-lg bg-white/10 text-amber-400"><i data-lucide="badge-check" class="w-4 h-4"></i></span>
-          </div>
-          <div class="mt-3 flex items-baseline gap-2">
-            <span class="font-display text-3xl font-extrabold text-amber-400">100%</span>
-            <span class="text-xs font-medium text-emerald-200">Zero Admin Cut</span>
-          </div>
-          <p class="text-xs text-emerald-200/80 mt-1">Admin funded strictly via Sadaqah/CSR</p>
-        </div>
-      </div>
-
-      <!-- The 4-Pillar Model -->
-      <div class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Operational Blueprint</span>
-            <h2 class="font-display text-2xl font-bold text-slate-900">The Four-Pillar Mohalla Support System</h2>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-500">Adapting mutual-aid best practices into Islamic social finance & Indian statutory rights.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Pillar 1 -->
-          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-850 flex items-center justify-center mb-4 border border-emerald-100">
-                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-              </div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Pillar 01 • Zakat Fund</span>
-              <h3 class="font-display font-bold text-lg text-slate-900 mt-3">Dignified Ration & Relief</h3>
-              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                Two-member home verification for widows, elderly, and disabled breadwinners. Discreet digital <em>kirana</em> vouchers—zero public photos or cash handouts.
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-emerald-850">
-              <span>Target: Nisab-eligible poor</span>
-              <button onclick="openIntakeWithCategory('Type 1: Food / Ration Relief (Zakat Eligible)')" class="hover:underline flex items-center gap-1">File Case <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
-            </div>
-          </div>
-
-          <!-- Pillar 2 -->
-          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4 border border-blue-100">
-                <i data-lucide="landmark" class="w-5 h-5"></i>
-              </div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">Pillar 02 • State Rights</span>
-              <h3 class="font-display font-bold text-lg text-slate-900 mt-3">Haqdar Govt Schemes Desk</h3>
-              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                Every Friday post-Jummah helpdesk unlocking Ayushman Bharat (₹5L health cover), NFSA ration cards, NSP scholarships, e-Shram & widow pensions.
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-blue-700">
-              <span>Multiplies impact 10x</span>
-              <button onclick="switchTab('citizen')" class="hover:underline flex items-center gap-1">Check Eligibility <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
-            </div>
-          </div>
-
-          <!-- Pillar 3 -->
-          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4 border border-amber-100">
-                <i data-lucide="refresh-cw" class="w-5 h-5"></i>
-              </div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">Pillar 03 • Revolving Corpus</span>
-              <h3 class="font-display font-bold text-lg text-slate-900 mt-3">Qard-e-Hasana Micro-Loans</h3>
-              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                Zero-interest loans (₹3,000–₹25,000) for pushcarts, sewing machines, school exam fees, or escaping predatory moneylenders—backed by two community guarantors.
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-amber-700">
-              <span>96.4% Repayment Rate</span>
-              <button onclick="openIntakeWithCategory('Type 4: Education Scholarship / Fee Support')" class="hover:underline flex items-center gap-1">Request Qard <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
-            </div>
-          </div>
-
-          <!-- Pillar 4 -->
-          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mb-4 border border-red-100">
-                <i data-lucide="scale" class="w-5 h-5"></i>
-              </div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-red-700 bg-red-50 px-2.5 py-0.5 rounded-full">Pillar 04 • Paralegal Shield</span>
-              <h3 class="font-display font-bold text-lg text-slate-900 mt-3">Legal Aid Rapid Response</h3>
-              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                Trained community paralegals secure CCTV/witness evidence during communal harassment or unlawful detention and connect victims to panel lawyers & DLSA.
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-red-600">
-              <span>Strict Non-Vigilante SOP</span>
-              <button onclick="openIntakeWithCategory('Type 5: Legal Aid / Communal Victimization SOS')" class="hover:underline flex items-center gap-1">Trigger SOS <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Zakat vs. Sadaqah Transparency Ledger -->
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-6 sm:p-8 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-50/70">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-850">Public Financial Audit</span>
-              <span class="text-xs text-slate-500">Updated: Current Month (FY 2026–27)</span>
-            </div>
-            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1">Segregated Zakat vs. Sadaqah / CSR Ledger</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">Strict Shariah & Section 8 firewall: 100% of Zakat goes directly to eligible recipients; Fellow stipends and legal cells are funded exclusively from Sadaqah/CSR.</p>
-          </div>
-          <!-- Filter Buttons -->
-          <div class="inline-flex rounded-xl bg-slate-200/70 p-1 self-start">
-            <button onclick="filterLedger('all')" id="ledger-btn-all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">All Accounts</button>
-            <button onclick="filterLedger('zakat')" id="ledger-btn-zakat" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Account A: Zakat Only</button>
-            <button onclick="filterLedger('sadaqah')" id="ledger-btn-sadaqah" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Account B: Sadaqah & CSR</button>
-          </div>
-        </div>
-
-        <!-- Account Summary Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 border-b border-slate-200">
-          <div class="p-6 bg-emerald-50/30">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-850">Account A • Zakat Treasury (Restricted)</span>
-              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-850">0% Admin Overhead</span>
-            </div>
-            <div class="mt-3 grid grid-cols-3 gap-4">
-              <div>
-                <p class="text-xs text-slate-500">Collected</p>
-                <p class="font-display font-bold text-lg text-slate-900">₹48,50,000</p>
-              </div>
-              <div>
-                <p class="text-xs text-slate-500">Disbursed</p>
-                <p class="font-display font-bold text-lg text-emerald-700">₹41,20,000</p>
-              </div>
-              <div>
-                <p class="text-xs text-slate-500">Reserve Balance</p>
-                <p class="font-display font-bold text-lg text-slate-900">₹7,30,000</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-6 bg-amber-50/30">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Account B • General Sadaqah & CSR</span>
-              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Ops, Stipends & Legal</span>
-            </div>
-            <div class="mt-3 grid grid-cols-3 gap-4">
-              <div>
-                <p class="text-xs text-slate-500">Collected</p>
-                <p class="font-display font-bold text-lg text-slate-900">₹26,40,000</p>
-              </div>
-              <div>
-                <p class="text-xs text-slate-500">Utilized</p>
-                <p class="font-display font-bold text-lg text-amber-700">₹21,85,000</p>
-              </div>
-              <div>
-                <p class="text-xs text-slate-500">Reserve Balance</p>
-                <p class="font-display font-bold text-lg text-slate-900">₹4,55,000</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Ledger Table -->
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
-                <th class="py-3.5 px-6">Voucher / Ref</th>
-                <th class="py-3.5 px-6">Fund Account</th>
-                <th class="py-3.5 px-6">Allocation Purpose</th>
-                <th class="py-3.5 px-6">Cluster / Hub</th>
-                <th class="py-3.5 px-6 text-right">Amount (INR)</th>
-                <th class="py-3.5 px-6">Audit Status</th>
-              </tr>
-            </thead>
-            <tbody id="ledger-tbody" class="divide-y divide-slate-100 text-sm">
-              <!-- Populated via JS -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- VIEW 2: INTERACTIVE CASE INTAKE PORTAL (FOR MOHALLA FELLOWS)        -->
-    <!-- =================================================================== -->
-    <section id="view-intake" class="hidden space-y-8 fade-in">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Field Operations Terminal</span>
-          <h1 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Mohalla Fellow Digital Case Intake</h1>
-          <p class="text-sm text-slate-600 mt-1">Mobile-first triage form. Every submission auto-generates a Case ID, alerts the District Coordinator, and updates the live queue.</p>
-        </div>
-        <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-4 py-2.5 rounded-xl">
-          <i data-lucide="user-check" class="w-4 h-4 text-emerald-850"></i>
-          <div class="text-xs">
-            <span class="text-slate-500">Logged in as:</span>
-            <strong class="text-emerald-900 block sm:inline">Zaid Siddiqui (Fellow #MM-DEL-04)</strong>
-          </div>
-        </div>
-      </div>
-
-      <!-- Intake Form Card -->
-      <form id="case-intake-form" onsubmit="handleCaseSubmit(event)" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <!-- Form Header -->
-        <div class="bg-emerald-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <i data-lucide="file-Spreadsheet" class="w-5 h-5 text-amber-400"></i>
-            <span class="font-display font-bold text-base">New Beneficiary / Incident Intake Form</span>
-          </div>
-          <span class="text-xs text-emerald-200">Mandatory Rule: Zero cash handling • No beneficiary face photos</span>
-        </div>
-
-        <div class="p-6 sm:p-8 space-y-8">
-          <!-- Section A: Fellow & Beneficiary Identification -->
-          <div class="space-y-4">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">Section A • Fellow & Beneficiary Identification</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Mohalla Cluster Code *</label>
-                <select id="f-mohalla" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white focus:border-emerald-700 focus:outline-none">
-                  <option value="DEL-OKH-04">DEL-OKH-04 (Batla House, Delhi)</option>
-                  <option value="DEL-SEL-02">DEL-SEL-02 (Seelampur, Delhi)</option>
-                  <option value="UP-LKO-09">UP-LKO-09 (Aminabad, Lucknow)</option>
-                  <option value="MH-MUM-11">MH-MUM-11 (Mumbra, Thane)</option>
-                  <option value="BR-PAT-03">BR-PAT-03 (Phulwari Sharif, Patna)</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Beneficiary Name / Initials *</label>
-                <input type="text" id="f-name" required placeholder="e.g., Rukhsana Begum (or R.B. for Legal)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Age & Gender *</label>
-                <div class="grid grid-cols-2 gap-2">
-                  <input type="number" id="f-age" min="1" max="110" required placeholder="Age" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-emerald-700 focus:outline-none" />
-                  <select id="f-gender" class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none">
-                    <option value="Female">Female</option>
-                    <option value="Male">Male</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Contact Number *</label>
-                <input type="tel" id="f-phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none" />
-              </div>
-            </div>
-
-            <!-- Vulnerability Tags -->
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-2">Household Vulnerability Tags (Select all applicable)</label>
-              <div class="flex flex-wrap gap-2">
-                <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-xs font-medium text-slate-700">
-                  <input type="checkbox" name="vuln" value="Widow / Single Woman" class="rounded text-emerald-700 focus:ring-emerald-700">
-                  Widow / Single Woman-Headed
-                </label>
-                <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-xs font-medium text-slate-700">
-                  <input type="checkbox" name="vuln" value="Elderly (60+)" class="rounded text-emerald-700 focus:ring-emerald-700">
-                  Elderly (60+) Without Support
-                </label>
-                <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-xs font-medium text-slate-700">
-                  <input type="checkbox" name="vuln" value="Disability / Chronic Illness" class="rounded text-emerald-700 focus:ring-emerald-700">
-                  Disability / Chronic Illness
-                </label>
-                <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-xs font-medium text-slate-700">
-                  <input type="checkbox" name="vuln" value="Daily-Wage Distress" class="rounded text-emerald-700 focus:ring-emerald-700">
-                  Daily-Wage Worker Distress
-                </label>
-                <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-xs font-medium text-slate-700">
-                  <input type="checkbox" name="vuln" value="Dropout Risk Student" class="rounded text-emerald-700 focus:ring-emerald-700">
-                  Student at Dropout Risk
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <!-- Section B: Case Category & Urgency -->
-          <div class="space-y-4">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">Section B • Primary Support Type & Routing</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="md:col-span-2">
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Select Support Category (Dynamically updates form below) *</label>
-                <select id="f-category" onchange="updateDynamicFormFields()" class="w-full rounded-xl border-2 border-emerald-700/40 bg-emerald-50/30 px-4 py-3 text-sm font-semibold text-slate-900 focus:border-emerald-700 focus:outline-none">
-                  <option value="Type 1: Food / Ration Relief (Zakat Eligible)">Type 1: Food / Ration Relief (Zakat Eligible)</option>
-                  <option value="Type 2: Emergency Medical / Diagnostic Aid">Type 2: Emergency Medical / Diagnostic Aid</option>
-                  <option value="Type 3: Government Scheme / Document Facilitation">Type 3: Government Scheme / Document Facilitation</option>
-                  <option value="Type 4: Education Scholarship / Fee Support">Type 4: Education Scholarship / Fee Support</option>
-                  <option value="Type 5: Legal Aid / Communal Victimization SOS">Type 5: Legal Aid / Communal Victimization SOS</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Urgency / SLA Priority *</label>
-                <select id="f-urgency" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-medium focus:border-emerald-700 focus:outline-none">
-                  <option value="Routine (Weekly Queue)">Routine (Weekly Queue)</option>
-                  <option value="High (Within 72 Hours)">High (Within 72 Hours)</option>
-                  <option value="Critical SOS (< 2 Hours)">Critical SOS (&lt; 2 Hours)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- Section C: Dynamic Fields Container -->
-          <div id="dynamic-fields-container" class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-            <!-- Injected dynamically via JS -->
-          </div>
-
-          <!-- Submit Footer -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-slate-100">
-            <p class="text-xs text-slate-500 flex items-center gap-1.5">
-              <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-700"></i>
-              Encrypted submission logged directly to District Coordinator & National Registry.
-            </p>
-            <button type="submit" id="submit-case-btn" class="px-6 py-3 rounded-xl bg-emerald-850 hover:bg-emerald-900 text-white font-semibold text-sm shadow-md flex items-center justify-center gap-2 transition">
-              <i data-lucide="send" class="w-4 h-4"></i>
-              Generate Case ID & Submit to Queue
-            </button>
-          </div>
-        </div>
-      </form>
-
-      <!-- Live Recent Cases Queue Table -->
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="font-display text-xl font-bold text-slate-900">Live District & Mohalla Cases Queue</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Real-time operational tracker across active Mohalla Fellows</p>
-          </div>
+      <!-- SINGLE COMMUNITY ACCOUNT DETAIL VIEW -->
+      <div id="community-detail-view" class="hidden space-y-6 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button onclick="closeCommunityAccount()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-emerald-700 bg-white border border-slate-200 px-4 py-2 rounded-xl shadow-sm transition">
+            <i class="fa-solid fa-arrow-left"></i> Back to All Community Accounts
+          </button>
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-              <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
-              Live Sync Active
-            </span>
+            <span id="detail-account-code" class="text-xs font-mono font-bold bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg"></span>
+            <button onclick="deleteCurrentCommunity()" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-lg transition">
+              <i class="fa-solid fa-trash-can mr-1"></i> Delete Account
+            </button>
           </div>
         </div>
 
+        <!-- Account Header Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 id="detail-mohalla-name" class="text-2xl font-bold text-slate-900"></h2>
+                <span id="detail-state-badge" class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full"></span>
+              </div>
+              <p id="detail-anchor-info" class="text-sm text-slate-500 mt-1"></p>
+            </div>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
+                <div class="text-[11px] font-semibold uppercase text-slate-500">Team Size</div>
+                <div id="detail-stat-members" class="text-xl font-bold text-slate-900">0</div>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+                <div class="text-[11px] font-semibold uppercase text-amber-800">Open Needs</div>
+                <div id="detail-stat-open" class="text-xl font-bold text-amber-900">0</div>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5">
+                <div class="text-[11px] font-semibold uppercase text-emerald-800">Zakat Pool</div>
+                <div id="detail-stat-balance" class="text-xl font-bold text-emerald-900">₹0</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+            <div id="detail-households-info"></div>
+            <div class="flex items-center gap-2">
+              <span class="text-slate-400">Update Local Baitul Maal Balance:</span>
+              <button onclick="adjustCommunityFund()" class="text-emerald-700 font-semibold hover:underline"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit Fund Balance</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION A: VOLUNTEER & FELLOW ROSTER -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-id-card-clip text-emerald-700"></i>
+                <span>Community Volunteers &amp; Fellows Roster</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Complete directory of all 5–10+ committee members, paralegals, and ground workers with phone numbers, education qualifications, and designations.</p>
+            </div>
+            <button onclick="openMemberModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2 self-start sm:self-auto">
+              <i class="fa-solid fa-user-plus"></i> Add Volunteer / Member
+            </button>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                  <th class="py-3 px-4">#</th>
+                  <th class="py-3 px-4">Full Name</th>
+                  <th class="py-3 px-4">Phone Number</th>
+                  <th class="py-3 px-4">Education Qualification</th>
+                  <th class="py-3 px-4">Designation / Role</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="detail-members-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SECTION B: UNIFIED COMMUNITY NEEDS & HELP DESK -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-hand-holding-heart text-amber-600"></i>
+                <span>Community Needs &amp; Help Desk (Self-Managed Log)</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Add and track families or individuals in this Mohalla who need food rations, medical aid, legal protection, or government scheme help.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="filterCommunityNeeds('ALL')" id="need-filter-ALL" class="need-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">All</button>
+              <button onclick="filterCommunityNeeds('Food / Ration')" id="need-filter-Food / Ration" class="need-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Food / Ration</button>
+              <button onclick="filterCommunityNeeds('Medical Aid')" id="need-filter-Medical Aid" class="need-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Medical</button>
+              <button onclick="filterCommunityNeeds('Legal / Communal SOS')" id="need-filter-Legal / Communal SOS" class="need-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Legal SOS</button>
+              <button onclick="filterCommunityNeeds('Govt Scheme / Education')" id="need-filter-Govt Scheme / Education" class="need-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Govt / Edu</button>
+            </div>
+          </div>
+
+          <!-- Quick Add Need Form -->
+          <form onsubmit="addCommunityNeed(event)" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+              <i class="fa-solid fa-plus-circle text-emerald-700"></i> Add Person / Family Needing Help in This Mohalla
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Person / Family Name *</label>
+                <input type="text" id="needPersonName" required placeholder="e.g., Salma Khatoon (Widow)" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Contact Phone *</label>
+                <input type="tel" id="needPersonPhone" required placeholder="e.g., 98112XXXXX" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Category of Help *</label>
+                <select id="needCategory" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none">
+                  <option value="Food / Ration">Food / Ration (Zakat)</option>
+                  <option value="Medical Aid">Medical Aid / Hospital</option>
+                  <option value="Legal / Communal SOS">Legal / Communal SOS</option>
+                  <option value="Govt Scheme / Education">Govt Scheme / Education</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Urgency &amp; Est. Amount (₹)</label>
+                <div class="flex gap-2">
+                  <select id="needUrgency" class="w-1/2 px-2 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none">
+                    <option value="Routine">Routine</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                  </select>
+                  <input type="number" id="needAmount" placeholder="₹ Amount" class="w-1/2 px-2.5 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none" />
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-3 items-end">
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Exact Need &amp; Household Details *</label>
+                <input type="text" id="needDetails" required placeholder="Describe exact requirement (e.g., Monthly ration kit for family of 4, Ayushman card pending, or police station legal assistance)..." class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none" />
+              </div>
+              <div class="flex gap-2">
+                <select id="needAssignedTo" class="w-1/2 px-2.5 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none"></select>
+                <button type="submit" class="w-1/2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs py-2 px-3 rounded-lg shadow-sm transition">
+                  + Add to Desk
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Needs List Table -->
+          <div id="detail-needs-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: NATIONAL LEDGER & HUB-AND-SPOKE OVERVIEW           -->
+    <!-- ========================================================= -->
+    <section id="view-overview" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-1">Hub-and-Spoke Federated Architecture</h2>
+        <p class="text-xs text-slate-500 mb-5">How every Mohalla account reports into the District Legal/Medical Node and National Section 8 NGO.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Layer 1 · Ground Spokes</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">Mohalla Accounts (5–10 Members)</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Each neighborhood maintains a verified roster of elders, women leads, doctors, and paid Fellows running daily triage and Friday Haqdar camps.</p>
+          </div>
+          <div class="rounded-xl border border-sky-200 bg-sky-50/60 p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Layer 2 · District Node</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">District Coordinator &amp; Legal Panel</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Verifies high-value medical/Zakat escalations, deploys empanelled advocates for police station/DLSA visits, and audits local registers.</p>
+          </div>
+          <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Layer 3 · National NGO</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">Section 8 Central Treasury (12A/80G)</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Maintains strict firewall between Zakat (100% direct beneficiary relief) and Sadaqah/CSR (Fellow stipends, software, and legal aid clinics).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zakat vs Sadaqah Audit Ledger -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">National Zakat &amp; Sadaqah/CSR Audit Ledger</h3>
+            <p class="text-xs text-slate-500">Strict Shariah &amp; statutory accounting segregation across all Mohalla chapters.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="filterLedger('ALL')" id="ledger-btn-ALL" class="ledger-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">All Funds</button>
+            <button onclick="filterLedger('ZAKAT')" id="ledger-btn-ZAKAT" class="ledger-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Zakat Only</button>
+            <button onclick="filterLedger('SADAQAH')" id="ledger-btn-SADAQAH" class="ledger-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Sadaqah / CSR</button>
+          </div>
+        </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
-                <th class="py-3.5 px-5">Case ID</th>
-                <th class="py-3.5 px-5">Mohalla</th>
-                <th class="py-3.5 px-5">Beneficiary</th>
-                <th class="py-3.5 px-5">Category & Details</th>
-                <th class="py-3.5 px-5">Status Badge</th>
-                <th class="py-3.5 px-5 text-right">Quick Action</th>
+              <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-3">Date</th>
+                <th class="py-3 px-3">Mohalla / Chapter</th>
+                <th class="py-3 px-3">Particulars</th>
+                <th class="py-3 px-3">Fund Account</th>
+                <th class="py-3 px-3 text-right">Amount (₹)</th>
               </tr>
             </thead>
-            <tbody id="cases-queue-tbody" class="divide-y divide-slate-100 text-sm">
-              <!-- Populated dynamically via JS -->
-            </tbody>
+            <tbody id="ledger-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- VIEW 3: WEEKLY FELLOW SCORECARD & ROUTINE                           -->
-    <!-- =================================================================== -->
-    <section id="view-scorecard" class="hidden space-y-8 fade-in">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Standardized Field Governance</span>
-        <h1 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Weekly Fellow Routine & 100-Point Scorecard</h1>
-        <p class="text-sm text-slate-600 mt-1">Structured 20-hour/week operating cadence and Sunday evaluation rubric for Mohalla Mitra Fellows.</p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Left Column: Interactive 100-Point Weekly Performance Calculator (7 cols) -->
-        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="bg-slate-900 text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <!-- ========================================================= -->
+    <!-- TAB 3: CITIZEN SCHEMES & LEGAL SOS REFERENCE              -->
+    <!-- ========================================================= -->
+    <section id="view-citizen" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Government Scheme Eligibility Checker -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+              <i class="fa-solid fa-landmark text-lg"></i>
+            </div>
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Sunday Audit Tool</span>
-              <h2 class="font-display text-xl font-bold mt-0.5">Interactive 100-Point Performance Calculator</h2>
-              <p class="text-xs text-slate-300 mt-1">Adjust sliders below to evaluate weekly fellow metrics and compliance.</p>
-            </div>
-            <!-- Live Score Badge -->
-            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-5 py-3 text-center shrink-0">
-              <div class="text-xs text-slate-300 font-medium">Total Score</div>
-              <div class="font-display text-3xl font-extrabold text-amber-400"><span id="score-total">88</span><span class="text-base text-slate-400 font-normal">/100</span></div>
-              <div id="score-rating-badge" class="mt-1 inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                Model Fellow
-              </div>
+              <h2 class="text-lg font-bold text-slate-900">Friday "Haqdar" Scheme Matcher</h2>
+              <p class="text-xs text-slate-500">Used by Mohalla Fellows to unlock state benefits before spending Zakat.</p>
             </div>
           </div>
 
-          <div class="p-6 sm:p-8 space-y-6">
-            <!-- Pillar 1 -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <label class="text-sm font-bold text-slate-800">1. Documentation & Data Accuracy <span class="text-xs font-normal text-slate-500">(Max 30 pts)</span></label>
-                <span class="font-display font-bold text-emerald-850 text-base"><span id="val-p1">27</span> / 30</span>
-              </div>
-              <input type="range" id="slider-p1" min="0" max="30" value="27" oninput="recalculateScore()" class="w-full">
-              <p class="text-xs text-slate-500">All intake forms complete; zero missing vendor quotes/acknowledgement slips; Zakat vs. Sadaqah tagged accurately.</p>
-            </div>
-
-            <!-- Pillar 2 -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <label class="text-sm font-bold text-slate-800">2. Govt Entitlement Conversion Rate <span class="text-xs font-normal text-slate-500">(Max 25 pts)</span></label>
-                <span class="font-display font-bold text-emerald-850 text-base"><span id="val-p2">22</span> / 25</span>
-              </div>
-              <input type="range" id="slider-p2" min="0" max="25" value="22" oninput="recalculateScore()" class="w-full">
-              <p class="text-xs text-slate-500">Consistent CSC/Block office follow-ups; residents unlocking Ayushman cards, pensions, and NSP scholarships.</p>
-            </div>
-
-            <!-- Pillar 3 -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <label class="text-sm font-bold text-slate-800">3. Emergency Turnaround Time (SLA) <span class="text-xs font-normal text-slate-500">(Max 20 pts)</span></label>
-                <span class="font-display font-bold text-emerald-850 text-base"><span id="val-p3">16</span> / 20</span>
-              </div>
-              <input type="range" id="slider-p3" min="0" max="20" value="16" oninput="recalculateScore()" class="w-full">
-              <p class="text-xs text-slate-500">Critical medical/legal SOS escalated within 2 hours; routine home verifications closed within 72 hours.</p>
-            </div>
-
-            <!-- Pillar 4 -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <label class="text-sm font-bold text-slate-800">4. Ethics, Dignity & Red-Line Compliance <span class="text-xs font-normal text-slate-500">(Max 15 pts)</span></label>
-                <span class="font-display font-bold text-emerald-850 text-base"><span id="val-p4">15</span> / 15</span>
-              </div>
-              <input type="range" id="slider-p4" min="0" max="15" value="15" oninput="recalculateScore()" class="w-full">
-              <p class="text-xs text-slate-500">Zero cash handling; zero beneficiary photos leaked; strict confidentiality and calm, non-confrontational conduct.</p>
-            </div>
-
-            <!-- Pillar 5 -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <label class="text-sm font-bold text-slate-800">5. Weekly Sync & Local Masjid Coordination <span class="text-xs font-normal text-slate-500">(Max 10 pts)</span></label>
-                <span class="font-display font-bold text-emerald-850 text-base"><span id="val-p5">8</span> / 10</span>
-              </div>
-              <input type="range" id="slider-p5" min="0" max="10" value="8" oninput="recalculateScore()" class="w-full">
-              <p class="text-xs text-slate-500">Attended Thursday District Coordinator & Lawyer sync; coordinated smoothly with local Mohalla elders.</p>
-            </div>
-
-            <!-- Action Footer -->
-            <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-              <div class="text-xs text-slate-500">
-                <strong>Rubric:</strong> 85–100 Model Fellow • 70–84 On Track • &lt;70 Needs Coaching
-              </div>
-              <button onclick="showToast('Sunday Scorecard saved and synced to District Coordinator dashboard!', 'success')" class="px-4 py-2.5 rounded-xl bg-emerald-850 hover:bg-emerald-900 text-white text-xs font-semibold flex items-center gap-2 transition">
-                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                Log Weekly Evaluation
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Weekly Routine Schedule (5 cols) -->
-        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="p-6 border-b border-slate-200 bg-emerald-50/50">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-850">20 Hours / Week Cadence</span>
-              <span class="text-xs font-semibold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">₹7,500/mo Stipend</span>
-            </div>
-            <h2 class="font-display text-xl font-bold text-slate-900 mt-1">Standard Weekly Routine</h2>
-            <!-- Filter Pills -->
-            <div class="flex flex-wrap gap-1.5 mt-3">
-              <button onclick="filterRoutine('all')" id="rt-all" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-850 text-white">All Days</button>
-              <button onclick="filterRoutine('field')" id="rt-field" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600">Field Visits</button>
-              <button onclick="filterRoutine('govt')" id="rt-govt" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600">Govt / Haqdar</button>
-              <button onclick="filterRoutine('legal')" id="rt-legal" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600">Legal / Sync</button>
-            </div>
-          </div>
-
-          <div id="routine-list" class="divide-y divide-slate-100 max-h-[640px] overflow-y-auto">
-            <!-- Populated via JS -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- VIEW 4: CITIZEN / VICTIM HELP & LEGAL SOS DESK                      -->
-    <!-- =================================================================== -->
-    <section id="view-citizen" class="hidden space-y-8 fade-in">
-      <!-- Top Emergency Legal SOS Banner -->
-      <div class="rounded-3xl bg-gradient-to-r from-red-900 via-red-800 to-slate-900 text-white p-6 sm:p-8 shadow-lg border border-red-700/50">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-8 space-y-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 border border-red-400/30 text-red-200 text-xs font-bold uppercase tracking-wider">
-              <span class="w-2 h-2 rounded-full bg-red-400 animate-ping"></span>
-              24/7 Constitutional Legal Aid & Rapid Response
-            </div>
-            <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Facing Unlawful Detention, Mob Intimidation, or Police Refusal to File an FIR?
-            </h1>
-            <p class="text-sm text-red-100/90 leading-relaxed">
-              Do not panic or sign blank papers. Connect immediately with your neighborhood <strong>Mohalla Mitra Paralegal</strong> and our empanelled District Legal Cell for statutory representation and DLSA free legal aid.
-            </p>
-          </div>
-          <div class="lg:col-span-4 bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 space-y-3">
-            <div class="text-xs font-semibold text-red-200 uppercase tracking-wider">National Legal SOS Helpline</div>
-            <div class="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">1800-890-7860</div>
-            <button onclick="triggerPublicSOS()" class="w-full py-3 px-4 rounded-xl bg-white text-red-900 hover:bg-red-50 font-bold text-sm shadow-md flex items-center justify-center gap-2 transition">
-              <i data-lucide="siren" class="w-4 h-4 text-red-600"></i>
-              Request Immediate Advocate Callback
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Two-Column Interactive Citizen Tools -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Left: Interactive Government Scheme Eligibility Checker (6 cols) -->
-        <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-          <div class="p-6 bg-emerald-900 text-white">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Haqdar Citizen Self-Check</span>
-            <h2 class="font-display text-xl font-bold mt-1">Government Welfare Scheme Eligibility Checker</h2>
-            <p class="text-xs text-emerald-100/80 mt-1">Answer 3 quick questions to see which central/state schemes our Friday Masjid Desk can unlock for you.</p>
-          </div>
-
-          <div class="p-6 space-y-5 flex-grow">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">1. Annual Household Income</label>
-              <select id="elig-income" onchange="checkSchemeEligibility()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:border-emerald-700 focus:outline-none">
-                <option value="low">Below ₹1,00,000 / year (BPL / Antyodaya / Daily Wage)</option>
-                <option value="mid">₹1,00,000 – ₹2,50,000 / year (Low-Income Household)</option>
-                <option value="high">Above ₹2,50,000 / year</option>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Applicant Profile</label>
+              <select id="schemeProfile" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                <option value="student">Minority Student (School / College)</option>
+                <option value="widow">Widow / Single Woman</option>
+                <option value="vendor">Street Vendor / Small Artisan</option>
+                <option value="medical">Low-Income Family Needing Surgery</option>
               </select>
             </div>
-
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">2. Primary Applicant Profile</label>
-              <select id="elig-profile" onchange="checkSchemeEligibility()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:border-emerald-700 focus:outline-none">
-                <option value="family">General Family / Healthcare & Ration Need</option>
-                <option value="student">School / College Student (Minority / Merit)</option>
-                <option value="widow_elderly">Widow / Single Woman / Senior Citizen (60+)</option>
-                <option value="vendor">Street Vendor / Small Artisan / Informal Worker</option>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Annual Household Income</label>
+              <select id="schemeIncome" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                <option value="low">Below ₹1.5 Lakh / Year</option>
+                <option value="mid">₹1.5 Lakh – ₹2.5 Lakh / Year</option>
               </select>
             </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">3. Available Base Documents</label>
-              <div class="flex flex-wrap gap-2 text-xs">
-                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">Aadhaar Card</span>
-                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">Bank Passbook</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium">Missing Income Cert? (We help issue it)</span>
-              </div>
-            </div>
-
-            <!-- Dynamic Results Box -->
-            <div class="pt-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Matched Government Schemes & Benefits</h3>
-              <div id="eligibility-results" class="space-y-3">
-                <!-- Populated via JS -->
-              </div>
-            </div>
           </div>
+          <button onclick="checkSchemeEligibility()" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm py-2.5 rounded-xl transition">
+            Find Eligible Govt Schemes
+          </button>
+          <div id="schemeResults" class="space-y-2.5 pt-2"></div>
         </div>
 
-        <!-- Right: Know Your Constitutional Rights & Evidence Checklist (6 cols) -->
-        <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-          <div class="p-6 bg-slate-900 text-white">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Paralegal Field Guide</span>
-            <h2 class="font-display text-xl font-bold mt-1">Know Your Rights & Emergency Protocol</h2>
-            <p class="text-xs text-slate-300 mt-1">Essential statutory protections under Indian law (BNSS & Constitution of India) during police or communal incidents.</p>
+        <!-- Legal Rapid Response & Evidence Checklist -->
+        <div class="bg-white rounded-2xl border border-rose-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
+              <i class="fa-solid fa-shield-halved text-lg"></i>
+            </div>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Communal Incident &amp; Legal SOS Protocol</h2>
+              <p class="text-xs text-slate-500">Mandatory paralegal SOP before escalating to District Panel Lawyers.</p>
+            </div>
           </div>
 
-          <div class="p-6 space-y-4 flex-grow">
-            <!-- Right Card 1 -->
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <div class="flex items-start gap-3">
-                <span class="w-7 h-7 rounded-lg bg-emerald-850 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
-                <div>
-                  <h3 class="font-bold text-sm text-slate-900">Right to Arrest Memo & Family Notification (Sec. 36 & 47 BNSS)</h3>
-                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Police must prepare an official Arrest Memo signed by a witness/family member with exact time and date, and inform a nominated relative immediately. You have the right to meet an advocate during interrogation.
-                  </p>
-                </div>
-              </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+              <div class="font-bold text-rose-900">1. Statutory Arrest Rights (BNSS Sec. 35 &amp; 47)</div>
+              <p class="text-rose-800 mt-0.5">Police must prepare a signed Arrest Memo witnessed by a family member or respected Mohalla resident and inform the detainee of grounds of arrest.</p>
             </div>
-
-            <!-- Right Card 2 -->
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <div class="flex items-start gap-3">
-                <span class="w-7 h-7 rounded-lg bg-emerald-850 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
-                <div>
-                  <h3 class="font-bold text-sm text-slate-900">Right to Free Zero FIR & Magistrate Escalation (Sec. 173 BNSS)</h3>
-                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                    For any cognizable offense (assault, hate violence, intimidation), any police station must register a Zero FIR regardless of jurisdiction and provide a free copy. If refused, send the complaint via Registered Post to the SP/DCP.
-                  </p>
-                </div>
-              </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">2. Zero FIR &amp; Free DLSA Legal Aid</div>
+              <p class="text-slate-600 mt-0.5">Any police station must register a Zero FIR regardless of jurisdiction. Minorities, women, and low-income citizens qualify for free representation via DLSA.</p>
             </div>
-
-            <!-- Right Card 3 -->
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <div class="flex items-start gap-3">
-                <span class="w-7 h-7 rounded-lg bg-emerald-850 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
-                <div>
-                  <h3 class="font-bold text-sm text-slate-900">Statutory Free Legal Aid via DLSA (Article 39A)</h3>
-                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Women, children, persons in custody, and low-income citizens are legally entitled to free court representation through the District Legal Services Authority (DLSA) alongside our panel lawyers.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Interactive Evidence Preservation Checklist -->
-            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-900">First-60-Minutes Evidence Checklist</span>
-                <span id="evidence-count" class="text-xs font-bold text-amber-800">0/4 Ready</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-amber-200/80 cursor-pointer">
-                  <input type="checkbox" onchange="updateEvidenceCount()" class="ev-check rounded text-emerald-700">
-                  <span>Save raw CCTV / phone video</span>
-                </label>
-                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-amber-200/80 cursor-pointer">
-                  <input type="checkbox" onchange="updateEvidenceCount()" class="ev-check rounded text-emerald-700">
-                  <span>Get Govt Hospital MLC report</span>
-                </label>
-                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-amber-200/80 cursor-pointer">
-                  <input type="checkbox" onchange="updateEvidenceCount()" class="ev-check rounded text-emerald-700">
-                  <span>Note 2 independent witnesses</span>
-                </label>
-                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-amber-200/80 cursor-pointer">
-                  <input type="checkbox" onchange="updateEvidenceCount()" class="ev-check rounded text-emerald-700">
-                  <span>Collect stamped GD / FIR copy</span>
-                </label>
-              </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="font-bold text-amber-900">3. Paralegal Evidence Checklist (No Social Media Rumors)</div>
+              <ul class="list-disc list-inside text-amber-900 mt-1 space-y-0.5">
+                <li>Preserve raw CCTV/phone videos with original timestamps</li>
+                <li>Record names &amp; phone numbers of 2+ independent witnesses</li>
+                <li>Obtain stamped receiving copy of police complaint / MLC report</li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-emerald-850 flex items-center justify-center text-amber-400">
-          <i data-lucide="landmark" class="w-4 h-4"></i>
+  <!-- ========================================================= -->
+  <!-- MODAL 1: REGISTER NEW MOHALLA ACCOUNT                     -->
+  <!-- ========================================================= -->
+  <div id="newCommunityModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold text-slate-900">Register New Mohalla Account</h3>
+        <button onclick="closeNewCommunityModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="createCommunityAccount(event)" class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Mohalla / Neighborhood Name *</label>
+          <input type="text" id="newMohallaName" required placeholder="e.g., Zakir Nagar Ward 12" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">City / District *</label>
+            <input type="text" id="newMohallaCity" required placeholder="e.g., Kishanganj" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">State *</label>
+            <input type="text" id="newMohallaState" required placeholder="e.g., Bihar" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
         </div>
         <div>
-          <span class="text-white font-bold">Mohalla Mitra — National Baitul Maal & Haqdar Network</span>
-          <p class="text-slate-500">Dignified Zakat • State Entitlements • Constitutional Legal Aid</p>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Anchor Masjid / Community Center *</label>
+          <input type="text" id="newMohallaAnchor" required placeholder="e.g., Jama Masjid Welfare Desk, Main Road" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
         </div>
-      </div>
-      <div class="flex flex-wrap items-center gap-4 text-slate-400">
-        <span>Section 8 Non-Profit Model</span>
-        <span>•</span>
-        <span>12A & 80G Compliant</span>
-        <span>•</span>
-        <span class="text-emerald-400 font-medium">Zero Beneficiary Photo Policy</span>
-      </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Households Covered</label>
+            <input type="number" id="newMohallaHouseholds" value="350" min="50" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Initial Zakat Balance (₹)</label>
+            <input type="number" id="newMohallaBalance" value="25000" min="0" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeNewCommunityModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-sm">Create Account</button>
+        </div>
+      </form>
     </div>
-  </footer>
+  </div>
 
-  <!-- JAVASCRIPT APPLICATION LOGIC -->
-  <script>
-    // =========================================================================
-    // 1. INITIAL MOCK DATA (Indian Context, INR, Authentic Schemes)
-    // =========================================================================
-    const ledgerTransactions = [
-      { id: 'VCH-2026-881', fund: 'zakat', purpose: 'Monthly Kirana Ration Vouchers (45 Widow Households)', cluster: 'DEL-OKH-04 (Delhi)', amount: 90000, status: 'Audited & Verified' },
-      { id: 'VCH-2026-882', fund: 'sadaqah', purpose: 'Monthly Stipends — 12 Mohalla Mitra Fellows (Oct)', cluster: 'North Zone Hub', amount: 96000, status: 'Audited & Verified' },
-      { id: 'VCH-2026-883', fund: 'zakat', purpose: 'Emergency Dialysis & Cardiac Stent Direct Hospital Transfer', cluster: 'UP-LKO-09 (Lucknow)', amount: 65000, status: 'Audited & Verified' },
-      { id: 'VCH-2026-884', fund: 'sadaqah', purpose: 'District Panel Advocate Retainer & DLSA Legal Clinic', cluster: 'MH-MUM-11 (Thane)', amount: 45000, status: 'Audited & Verified' },
-      { id: 'VCH-2026-885', fund: 'zakat', purpose: 'School & Polytechnic Semester Fees (28 Orphan/Needy Students)', cluster: 'BR-PAT-03 (Patna)', amount: 112000, status: 'Audited & Verified' },
-      { id: 'VCH-2026-886', fund: 'sadaqah', purpose: 'Friday Haqdar Desk Thermal Printers & Biometric Scanners', cluster: 'DEL-SEL-02 (Delhi)', amount: 18500, status: 'Audited & Verified' }
-    ];
-
-    let casesQueue = [
-      {
-        id: 'MH-2026-105',
-        mohalla: 'DEL-OKH-04',
-        beneficiary: 'A.K. (Initials Protected)',
-        category: 'Type 5: Legal Aid / Communal Victimization SOS',
-        detail: 'Unlawful shop eviction threat & police refusal to log GD • CCTV & 2 witness statements secured',
-        status: 'Critical SOS',
-        urgency: 'Critical SOS (< 2 Hours)'
-      },
-      {
-        id: 'MH-2026-104',
-        mohalla: 'UP-LKO-09',
-        beneficiary: 'Fatima Khatoon (64, Widow)',
-        category: 'Type 3: Government Scheme / Document Facilitation',
-        detail: 'Ayushman Bharat (PM-JAY) Golden Card + UP Nirashrit Mahila Pension filed at CSC',
-        status: 'Scheme Filed',
-        urgency: 'Routine (Weekly Queue)'
-      },
-      {
-        id: 'MH-2026-103',
-        mohalla: 'DEL-SEL-02',
-        beneficiary: 'Mohammad Imran (41)',
-        category: 'Type 2: Emergency Medical / Diagnostic Aid',
-        detail: 'MRI & post-trauma orthopedic meds • ₹6,800 direct pharmacy & diagnostic voucher',
-        status: 'Approved',
-        urgency: 'High (Within 72 Hours)'
-      },
-      {
-        id: 'MH-2026-102',
-        mohalla: 'MH-MUM-11',
-        beneficiary: 'Shabana Shaikh (38, Widow)',
-        category: 'Type 1: Food / Ration Relief (Zakat Eligible)',
-        detail: 'Home visit verified • Monthly ₹2,200 partner kirana ration kit (Nisab eligible)',
-        status: 'Approved',
-        urgency: 'High (Within 72 Hours)'
-      },
-      {
-        id: 'MH-2026-101',
-        mohalla: 'BR-PAT-03',
-        beneficiary: 'Zoya Parveen (19, B.Sc Student)',
-        category: 'Type 4: Education Scholarship / Fee Support',
-        detail: 'NSP Post-Matric Minority Scholarship renewal + ₹4,500 bridge exam fee grant',
-        status: 'Pending Verification',
-        urgency: 'Routine (Weekly Queue)'
-      }
-    ];
-
-    const weeklyRoutineData = [
-      { day: 'Monday', time: '10:00 AM – 1:00 PM (3 hrs)', type: 'field', title: 'Household Triage & Home Visits', desc: 'Visit 3–5 newly flagged families; submit digital verification forms & vendor quotes for urgent ration/medical aid.' },
-      { day: 'Tuesday', time: '2:00 PM – 5:00 PM (3 hrs)', type: 'govt', title: 'Govt Office / CSC Follow-ups', desc: 'Visit local Common Service Centre (CSC), Ration Office, or Tehsil office to clear pending Ayushman & pension files.' },
-      { day: 'Wednesday', time: '10:00 AM – 1:00 PM (3 hrs)', type: 'govt', title: 'Education & Youth Scholarship Outreach', desc: 'Check school dropout risks; help students prepare documents for NSP scholarships and coaching grants.' },
-      { day: 'Thursday', time: '3:00 PM – 5:30 PM (2.5 hrs)', type: 'legal', title: 'Weekly District & Panel Lawyer Sync', desc: 'Online check-in with District Coordinator & Panel Lawyer; audit open welfare tickets and update legal trackers.' },
-      { day: 'Friday', time: '2:30 PM – 6:00 PM (3.5 hrs)', type: 'govt', title: 'Post-Jummah "Haqdar" Helpdesk', desc: 'Set up portable desk outside the local Masjid; screen residents for Ayushman cards, pensions, and ration additions.' },
-      { day: 'Saturday', time: '10:30 AM – 1:30 PM (3 hrs)', type: 'field', title: 'Women & Elderly Doorstep Clinic', desc: 'Dedicated home-based paperwork assistance for homebound elderly residents, widows, and women-led households.' },
-      { day: 'Sunday', time: '11:00 AM – 1:00 PM (2 hrs)', type: 'legal', title: 'Weekly Scorecard & Ledger Audit', desc: 'Reconcile vendor ration deliveries, submit 100-point scorecard, and flag next week’s priority cases.' },
-      { day: 'On-Call 24/7', time: 'As Needed', type: 'legal', title: 'Emergency Legal / Medical SOS', desc: 'Immediate primary evidence logging and escalation to the NGO’s 24/7 legal/medical helpline during acute crises.' }
-    ];
-
-    // =========================================================================
-    // 2. NAVIGATION & TAB SWITCHING
-    // =========================================================================
-    function switchTab(tabId) {
-      const views = ['overview', 'intake', 'scorecard', 'citizen'];
-      views.forEach(v => {
-        const section = document.getElementById(`view-${v}`);
-        const navBtn = document.getElementById(`nav-${v}`);
-        if (v === tabId) {
-          section.classList.remove('hidden');
-          navBtn.classList.remove('tab-inactive');
-          navBtn.classList.add('tab-active');
-        } else {
-          section.classList.add('hidden');
-          navBtn.classList.remove('tab-active');
-          navBtn.classList.add('tab-inactive');
-        }
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      lucide.createIcons();
-    }
-
-    function openIntakeWithCategory(categoryValue) {
-      switchTab('intake');
-      const select = document.getElementById('f-category');
-      select.value = categoryValue;
-      updateDynamicFormFields();
-    }
-
-    // =========================================================================
-    // 3. OVERVIEW LEDGER RENDERING & FILTERING
-    // =========================================================================
-    function renderLedger(filter = 'all') {
-      const tbody = document.getElementById('ledger-tbody');
-      const filtered = filter === 'all'
-        ? ledgerTransactions
-        : ledgerTransactions.filter(t => t.fund === filter);
-
-      tbody.innerHTML = filtered.map(item => {
-        const badge = item.fund === 'zakat'
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-850">Account A: Zakat</span>`
-          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Account B: Sadaqah/CSR</span>`;
-
-        return `
-          <tr class="hover:bg-slate-50/80 transition">
-            <td class="py-3.5 px-6 font-mono text-xs font-semibold text-slate-600">${item.id}</td>
-            <td class="py-3.5 px-6">${badge}</td>
-            <td class="py-3.5 px-6 font-medium text-slate-800">${item.purpose}</td>
-            <td class="py-3.5 px-6 text-xs text-slate-500">${item.cluster}</td>
-            <td class="py-3.5 px-6 text-right font-display font-bold text-slate-900">₹${item.amount.toLocaleString('en-IN')}</td>
-            <td class="py-3.5 px-6">
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
-                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> ${item.status}
-              </span>
-            </td>
-          </tr>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    function filterLedger(filter) {
-      ['all', 'zakat', 'sadaqah'].forEach(key => {
-        const btn = document.getElementById(`ledger-btn-${key}`);
-        if (key === filter) {
-          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition';
-        } else {
-          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
-        }
-      });
-      renderLedger(filter);
-    }
-
-    // =========================================================================
-    // 4. DYNAMIC CASE INTAKE PORTAL LOGIC
-    // =========================================================================
-    function updateDynamicFormFields() {
-      const cat = document.getElementById('f-category').value;
-      const container = document.getElementById('dynamic-fields-container');
-      const urgencySelect = document.getElementById('f-urgency');
-
-      if (cat.startsWith('Type 1')) {
-        container.className = 'p-5 sm:p-6 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-4';
-        container.innerHTML = `
-          <div class="flex items-center justify-between">
-            <h4 class="text-sm font-bold text-emerald-900 flex items-center gap-2">
-              <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-700"></i>
-              Zakat Ration & Essentials Verification Module
-            </h4>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-850">Account A: Zakat Eligible</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Zakat Nisab Eligibility Verified? *</label>
-              <select id="dyn-zakat" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
-                <option value="Yes — Meets Nisab Poverty Criteria">Yes — Meets Nisab Poverty Criteria</option>
-                <option value="No — Route to General Sadaqah">No — Route to General Sadaqah</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Two-Member Home Visit Status *</label>
-              <select id="dyn-visit" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
-                <option value="Completed & Verified">Completed & Verified</option>
-                <option value="Scheduled Within 24 Hrs">Scheduled Within 24 Hrs</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Disbursement Mode *</label>
-              <select id="dyn-mode" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
-                <option value="Partner Kirana Discreet Voucher">Partner Kirana Discreet Voucher</option>
-                <option value="Night Doorstep Ration Kit">Night Doorstep Ration Kit</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Itemized Ration Need & Vendor Estimate (₹) *</label>
-            <input type="text" id="dyn-detail" required placeholder="e.g., 10kg Atta, 5kg Rice, Dal, Oil, Sugar — Partner Kirana Estimate ₹2,200" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
-          </div>
-        `;
-      } else if (cat.startsWith('Type 2')) {
-        container.className = 'p-5 sm:p-6 rounded-2xl bg-sky-50/50 border border-sky-200 space-y-4';
-        container.innerHTML = `
-          <div class="flex items-center justify-between">
-            <h4 class="text-sm font-bold text-sky-950 flex items-center gap-2">
-              <i data-lucide="stethoscope" class="w-4 h-4 text-sky-700"></i>
-              Emergency Medical & Diagnostic Aid Module
-            </h4>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Direct Hospital/Pharmacy Payout</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ayushman Bharat (PM-JAY) Card Status *</label>
-              <select id="dyn-ayushman" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
-                <option value="Not Covered / Outpatient Diagnostics">Not Covered / Outpatient Diagnostics</option>
-                <option value="Active — Needs Hospital Desk Help">Active — Needs Hospital Desk Help</option>
-                <option value="Not Enrolled — Flagged for Friday Desk">Not Enrolled — Flagged for Friday Desk</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Verified Hospital / Pharmacy Quote (₹) *</label>
-              <input type="number" id="dyn-quote" required placeholder="Amount in INR (e.g., 5500)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Diagnosis, Prescription Summary & Partner Hospital Name *</label>
-            <input type="text" id="dyn-detail" required placeholder="e.g., Urgent CT Scan & insulin vials at Al-Shifa Charitable Clinic" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
-          </div>
-        `;
-      } else if (cat.startsWith('Type 3')) {
-        container.className = 'p-5 sm:p-6 rounded-2xl bg-indigo-50/50 border border-indigo-200 space-y-4';
-        container.innerHTML = `
-          <div class="flex items-center justify-between">
-            <h4 class="text-sm font-bold text-indigo-950 flex items-center gap-2">
-              <i data-lucide="landmark" class="w-4 h-4 text-indigo-700"></i>
-              Haqdar Government Scheme & Entitlement Facilitation
-            </h4>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Friday Masjid Desk Queue</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Target Government Scheme *</label>
-              <select id="dyn-scheme" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
-                <option value="Ayushman Bharat (PM-JAY)">Ayushman Bharat (PM-JAY ₹5L Health)</option>
-                <option value="NFSA Ration Card">NFSA Ration Card (One Nation One Ration)</option>
-                <option value="NSP Minority Scholarship">NSP Minority / Merit Scholarship</option>
-                <option value="Widow / Old-Age Pension">Widow / Old-Age / Disability Pension</option>
-                <option value="e-Shram Card">e-Shram Unorganized Worker Card</option>
-                <option value="PM SVANidhi Vendor Loan">PM SVANidhi Street Vendor Micro-Loan</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Missing Base Documents</label>
-              <select id="dyn-docs" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
-                <option value="All Docs Ready">All Docs Ready</option>
-                <option value="Needs Income Certificate">Needs Tehsil Income Certificate</option>
-                <option value="Aadhaar Mobile Seeding">Aadhaar-Mobile / Bank NPCI Seeding</option>
-                <option value="Death Certificate (Widow Pension)">Spouse Death Certificate</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">CSC / Portal Acknowledgement No.</label>
-              <input type="text" id="dyn-ack" placeholder="e.g., PMJAY-UP-99281 (Optional)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white" />
-            </div>
-          </div>
-        `;
-      } else if (cat.startsWith('Type 4')) {
-        container.className = 'p-5 sm:p-6 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-4';
-        container.innerHTML = `
-          <div class="flex items-center justify-between">
-            <h4 class="text-sm font-bold text-amber-950 flex items-center gap-2">
-              <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-700"></i>
-              Education Scholarship / Qard-e-Hasana Fee Support
-            </h4>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Direct School/College Transfer</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Support Structure *</label>
-              <select id="dyn-edutype" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
-                <option value="Zakat Scholarship Grant">Zakat Scholarship Grant (Non-repayable)</option>
-                <option value="Qard-e-Hasana Interest-Free Fee Loan">Qard-e-Hasana Interest-Free Fee Loan</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Fee Amount Required (₹) *</label>
-              <input type="number" id="dyn-fee" required placeholder="e.g., 8500" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Class/Course, Institution Name & NSP Application Status *</label>
-            <input type="text" id="dyn-detail" required placeholder="e.g., Class 11 Science, Jamia Senior Secondary School — Fee receipt verified" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
-          </div>
-        `;
-      } else if (cat.startsWith('Type 5')) {
-        urgencySelect.value = 'Critical SOS (< 2 Hours)';
-        container.className = 'p-5 sm:p-6 rounded-2xl bg-red-50 border-2 border-red-300 space-y-4';
-        container.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-red-800 text-white px-4 py-3 rounded-xl">
-            <div class="flex items-center gap-2">
-              <i data-lucide="siren" class="w-5 h-5 text-amber-300 animate-pulse"></i>
-              <span class="font-bold text-xs sm:text-sm uppercase tracking-wide">CRITICAL SOS: Auto-Alerts District Panel Lawyer & Legal Cell</span>
-            </div>
-            <span class="text-[11px] bg-white/15 px-2.5 py-0.5 rounded font-semibold">Strict Paralegal SOP</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-red-950 mb-1.5">Nature of Incident *</label>
-              <select id="dyn-incident-type" class="w-full rounded-xl border border-red-300 px-3 py-2.5 text-sm bg-white font-medium">
-                <option value="Unlawful Police Detention / Arrest">Unlawful Police Detention / Arrest</option>
-                <option value="Hate Speech / Mob Intimidation">Hate Speech / Mob Intimidation</option>
-                <option value="Police Refusal to File FIR">Police Refusal to File FIR / Zero FIR</option>
-                <option value="Unlawful Property / Eviction Threat">Unlawful Property / Demolition / Eviction Threat</option>
-                <option value="Workplace / Educational Discrimination">Workplace / Educational Discrimination</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-red-950 mb-1.5">Immediate Legal Action Needed *</label>
-              <select id="dyn-legal-action" class="w-full rounded-xl border border-red-300 px-3 py-2.5 text-sm bg-white font-medium">
-                <option value="Police Station Visit with Advocate">Immediate Police Station Visit with Panel Advocate</option>
-                <option value="Urgent Bail / Remand Representation">Urgent Bail / Magistrate Remand Representation</option>
-                <option value="DLSA Free Legal Aid & Zero FIR Filing">DLSA Free Legal Aid & Zero FIR Filing</option>
-                <option value="High Court / Magistrate Stay Petition">Urgent Stay / Protection Petition</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-red-950 mb-1.5">Exact Incident Location, Police Station Jurisdiction & Factual Summary *</label>
-            <textarea id="dyn-detail" rows="2" required placeholder="Objective facts only: Date, time, landmark, concerned Police Station, and current location of victim..." class="w-full rounded-xl border border-red-300 px-3.5 py-2 text-sm bg-white"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-red-950 mb-2">Primary Evidence Secured by Fellow (Check all available)</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
-              <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-red-200 font-medium text-slate-800 cursor-pointer">
-                <input type="checkbox" name="legal-ev" value="Witness Statements" class="rounded text-red-700">
-                Written Witness Statement(s)
-              </label>
-              <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-red-200 font-medium text-slate-800 cursor-pointer">
-                <input type="checkbox" name="legal-ev" value="CCTV / Raw Video" class="rounded text-red-700">
-                CCTV / Raw Video Backup
-              </label>
-              <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-red-200 font-medium text-slate-800 cursor-pointer">
-                <input type="checkbox" name="legal-ev" value="FIR / GD / Arrest Memo" class="rounded text-red-700">
-                FIR / GD / Arrest Memo Copy
-              </label>
-              <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-red-200 font-medium text-slate-800 cursor-pointer">
-                <input type="checkbox" name="legal-ev" value="Govt Hospital MLC" class="rounded text-red-700">
-                Medical-Legal Case (MLC)
-              </label>
-            </div>
-          </div>
-        `;
-      }
-      lucide.createIcons();
-    }
-
-    function handleCaseSubmit(e) {
-      e.preventDefault();
-      const mohalla = document.getElementById('f-mohalla').value.split(' ')[0];
-      const name = document.getElementById('f-name').value.trim();
-      const age = document.getElementById('f-age').value;
-      const category = document.getElementById('f-category').value;
-      const urgency = document.getElementById('f-urgency').value;
-
-      // Build detail string dynamically
-      let detailSummary = '';
-      let statusBadge = 'Pending Verification';
-
-      if (category.startsWith('Type 1')) {
-        const mode = document.getElementById('dyn-mode').value;
-        const raw = document.getElementById('dyn-detail').value;
-        detailSummary = `${mode} • ${raw}`;
-        statusBadge = 'Pending Verification';
-      } else if (category.startsWith('Type 2')) {
-        const quote = document.getElementById('dyn-quote').value;
-        const raw = document.getElementById('dyn-detail').value;
-        detailSummary = `₹${Number(quote).toLocaleString('en-IN')} quote • ${raw}`;
-        statusBadge = urgency.startsWith('Critical') ? 'Approved' : 'Pending Verification';
-      } else if (category.startsWith('Type 3')) {
-        const scheme = document.getElementById('dyn-scheme').value;
-        const docs = document.getElementById('dyn-docs').value;
-        detailSummary = `${scheme} (${docs})`;
-        statusBadge = 'Scheme Filed';
-      } else if (category.startsWith('Type 4')) {
-        const edutype = document.getElementById('dyn-edutype').value;
-        const fee = document.getElementById('dyn-fee').value;
-        const raw = document.getElementById('dyn-detail').value;
-        detailSummary = `${edutype} (₹${Number(fee).toLocaleString('en-IN')}) • ${raw}`;
-        statusBadge = 'Pending Verification';
-      } else if (category.startsWith('Type 5')) {
-        const inc = document.getElementById('dyn-incident-type').value;
-        const act = document.getElementById('dyn-legal-action').value;
-        const evChecked = Array.from(document.querySelectorAll('input[name="legal-ev"]:checked')).map(cb => cb.value);
-        const evText = evChecked.length ? `Evidence: ${evChecked.join(', ')}` : 'Evidence collection in progress';
-        detailSummary = `${inc} → ${act} • ${evText}`;
-        statusBadge = 'Critical SOS';
-      }
-
-      // Generate unique Case ID
-      const randomNum = Math.floor(106 + casesQueue.length);
-      const newCaseId = `MH-2026-${randomNum}`;
-
-      const newCase = {
-        id: newCaseId,
-        mohalla: mohalla,
-        beneficiary: `${name} (${age})`,
-        category: category,
-        detail: detailSummary,
-        status: statusBadge,
-        urgency: urgency
-      };
-
-      casesQueue.unshift(newCase);
-      renderCasesQueue();
-      updateDashboardStats(category);
-
-      // Update nav badge
-      document.getElementById('nav-case-badge').textContent = casesQueue.length;
-
-      // Reset inputs lightly & notify
-      document.getElementById('f-name').value = '';
-      document.getElementById('f-age').value = '';
-      document.getElementById('f-phone').value = '';
-      updateDynamicFormFields();
-
-      if (statusBadge === 'Critical SOS') {
-        showToast(`SOS Case ${newCaseId} logged! District Panel Advocate & Legal Cell alerted immediately.`, 'danger');
-      } else {
-        showToast(`Case ${newCaseId} registered successfully and added to the District Queue.`, 'success');
-      }
-    }
-
-    function updateDashboardStats(category) {
-      if (category.startsWith('Type 1') || category.startsWith('Type 2') || category.startsWith('Type 4')) {
-        const famEl = document.getElementById('stat-families');
-        const current = parseInt(famEl.textContent.replace(/,/g, ''), 10);
-        famEl.textContent = (current + 1).toLocaleString('en-IN');
-      } else if (category.startsWith('Type 5')) {
-        const legEl = document.getElementById('stat-legal');
-        const current = parseInt(legEl.textContent.replace(/,/g, ''), 10);
-        legEl.textContent = (current + 1).toLocaleString('en-IN');
-      }
-    }
-
-    function renderCasesQueue() {
-      const tbody = document.getElementById('cases-queue-tbody');
-      tbody.innerHTML = casesQueue.map((c, idx) => {
-        let statusHtml = '';
-        if (c.status === 'Critical SOS') {
-          statusHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-200"><span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping"></span>Critical SOS</span>`;
-        } else if (c.status === 'Approved') {
-          statusHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Approved</span>`;
-        } else if (c.status === 'Scheme Filed') {
-          statusHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">Scheme Filed</span>`;
-        } else {
-          statusHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Pending Verification</span>`;
-        }
-
-        const nextActionBtn = c.status === 'Pending Verification'
-          ? `<button onclick="approveCase(${idx})" class="text-xs font-semibold text-emerald-800 hover:text-emerald-950 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 rounded-lg border border-emerald-200 transition">Verify & Approve</button>`
-          : `<span class="text-xs text-slate-400 font-medium">Logged</span>`;
-
-        return `
-          <tr class="hover:bg-slate-50/90 transition">
-            <td class="py-3.5 px-5 font-mono text-xs font-bold text-slate-900 whitespace-nowrap">${c.id}</td>
-            <td class="py-3.5 px-5 text-xs font-semibold text-slate-600 whitespace-nowrap">${c.mohalla}</td>
-            <td class="py-3.5 px-5 font-semibold text-slate-800 whitespace-nowrap">${c.beneficiary}</td>
-            <td class="py-3.5 px-5">
-              <div class="text-xs font-bold text-slate-800">${c.category}</div>
-              <div class="text-xs text-slate-500 mt-0.5">${c.detail}</div>
-            </td>
-            <td class="py-3.5 px-5 whitespace-nowrap">${statusHtml}</td>
-            <td class="py-3.5 px-5 text-right whitespace-nowrap">${nextActionBtn}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function approveCase(index) {
-      casesQueue[index].status = 'Approved';
-      renderCasesQueue();
-      showToast(`Case ${casesQueue[index].id} verified and approved for direct disbursement.`, 'success');
-    }
-
-    // =========================================================================
-    // 5. WEEKLY SCORECARD & ROUTINE LOGIC
-    // =========================================================================
-    function recalculateScore() {
-      const p1 = parseInt(document.getElementById('slider-p1').value, 10);
-      const p2 = parseInt(document.getElementById('slider-p2').value, 10);
-      const p3 = parseInt(document.getElementById('slider-p3').value, 10);
-      const p4 = parseInt(document.getElementById('slider-p4').value, 10);
-      const p5 = parseInt(document.getElementById('slider-p5').value, 10);
-
-      document.getElementById('val-p1').textContent = p1;
-      document.getElementById('val-p2').textContent = p2;
-      document.getElementById('val-p3').textContent = p3;
-      document.getElementById('val-p4').textContent = p4;
-      document.getElementById('val-p5').textContent = p5;
-
-      const total = p1 + p2 + p3 + p4 + p5;
-      document.getElementById('score-total').textContent = total;
-
-      const badge = document.getElementById('score-rating-badge');
-      if (total >= 85) {
-        badge.textContent = 'Model Fellow';
-        badge.className = 'mt-1 inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
-      } else if (total >= 70) {
-        badge.textContent = 'On Track';
-        badge.className = 'mt-1 inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30';
-      } else {
-        badge.textContent = 'Needs Coaching';
-        badge.className = 'mt-1 inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-500/20 text-red-300 border border-red-400/30';
-      }
-    }
-
-    function renderRoutine(filter = 'all') {
-      const container = document.getElementById('routine-list');
-      const items = filter === 'all'
-        ? weeklyRoutineData
-        : weeklyRoutineData.filter(r => r.type === filter);
-
-      container.innerHTML = items.map(item => {
-        const tagColors = {
-          field: 'bg-emerald-100 text-emerald-800',
-          govt: 'bg-blue-100 text-blue-800',
-          legal: 'bg-amber-100 text-amber-800'
-        };
-        const tagNames = {
-          field: 'Field Triage',
-          govt: 'Haqdar Desk',
-          legal: 'Legal & Sync'
-        };
-        return `
-          <div class="p-4 hover:bg-slate-50 transition">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-display font-bold text-sm text-slate-900">${item.day}</span>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${tagColors[item.type]}">${tagNames[item.type]}</span>
-            </div>
-            <div class="text-xs font-semibold text-emerald-800 mt-0.5">${item.time} — ${item.title}</div>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.desc}</p>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function filterRoutine(type) {
-      ['all', 'field', 'govt', 'legal'].forEach(k => {
-        const btn = document.getElementById(`rt-${k}`);
-        if (k === type) {
-          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-850 text-white';
-        } else {
-          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600';
-        }
-      });
-      renderRoutine(type);
-    }
-
-    // =========================================================================
-    // 6. CITIZEN SCHEME ELIGIBILITY CHECKER & LEGAL SOS
-    // =========================================================================
-    function checkSchemeEligibility() {
-      const income = document.getElementById('elig-income').value;
-      const profile = document.getElementById('elig-profile').value;
-      const resultsBox = document.getElementById('eligibility-results');
-
-      const matched = [];
-
-      if (income === 'low' || income === 'mid') {
-        matched.push({
-          name: 'Ayushman Bharat (PM-JAY) Health Card',
-          benefit: '₹5,00,000 / year free secondary & tertiary hospital treatment per family.',
-          action: 'Bring Aadhaar + Ration Card to Friday Masjid Haqdar Desk for instant e-KYC.'
-        });
-      }
-
-      if (profile === 'family') {
-        matched.push({
-          name: 'NFSA Priority Household / Antyodaya Ration Card',
-          benefit: 'Free monthly foodgrains (5kg–35kg/month) portable nationwide via One Nation One Ration Card.',
-          action: 'Fellow assists with member addition or new card filing at Food Supply portal.'
-        });
-      } else if (profile === 'student') {
-        matched.push({
-          name: 'National Scholarship Portal (NSP) & State Minority/Merit Schemes',
-          benefit: '₹3,000 to ₹25,000/year tuition & maintenance allowance transferred via DBT.',
-          action: 'Requires previous marksheet, Tehsil income certificate & bank NPCI seeding.'
-        });
-      } else if (profile === 'widow_elderly') {
-        matched.push({
-          name: 'Indira Gandhi National Widow / Old-Age Pension (NSAP + State Top-Up)',
-          benefit: '₹1,000 to ₹2,500/month direct pension into beneficiary bank account.',
-          action: 'Saturday Doorstep Clinic assists homebound elderly/widows with death/age proof.'
-        });
-      } else if (profile === 'vendor') {
-        matched.push({
-          name: 'PM SVANidhi Micro-Credit & e-Shram Accidental Cover',
-          benefit: 'Collateral-free ₹10,000–₹50,000 working capital loan (7% interest subsidy) + ₹2L insurance.',
-          action: 'Fellow helps generate Municipal Vendor LOR & e-Shram UAN card.'
-        });
-      }
-
-      if (income === 'high' && profile !== 'student') {
-        matched.push({
-          name: 'Ayushman Vay Vandana Card (For Senior Citizens 70+)',
-          benefit: 'Irrespective of income, any citizen aged 70+ qualifies for ₹5 Lakh free health cover.',
-          action: 'Visit Friday Haqdar Desk with Senior Citizen Aadhaar card.'
-        });
-      }
-
-      resultsBox.innerHTML = matched.map(s => `
-        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="font-bold text-sm text-emerald-950">${s.name}</h4>
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-850 text-white shrink-0">Eligible</span>
-          </div>
-          <p class="text-xs text-slate-700 font-medium">${s.benefit}</p>
-          <p class="text-[11px] text-emerald-800 flex items-center gap-1 pt-1">
-            <i data-lucide="calendar-check" class="w-3.5 h-3.5 shrink-0"></i> ${s.action}
-          </p>
+  <!-- ========================================================= -->
+  <!-- MODAL 2: ADD / EDIT VOLUNTEER OR FELLOW MEMBER            -->
+  <!-- ========================================================= -->
+  <div id="memberModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="memberModalTitle" class="text-lg font-bold text-slate-900">Add Community Volunteer / Fellow</h3>
+        <button onclick="closeMemberModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="saveMember(event)" class="space-y-3 text-sm">
+        <input type="hidden" id="editMemberId" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+          <input type="text" id="memberName" required placeholder="e.g., Adv. Tariq Anwar" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
         </div>
-      `).join('');
-      lucide.createIcons();
-    }
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
+            <input type="tel" id="memberPhone" required placeholder="e.g., +91 98350 44120" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Education Qualification *</label>
+            <input type="text" id="memberEducation" required placeholder="e.g., B.A. LL.B. / M.A. Economics / Fazil" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Designation / Role *</label>
+            <select id="memberDesignation" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="Paid Mohalla Fellow (Full Triage)">Paid Mohalla Fellow (Full Triage)</option>
+              <option value="Community Legal Paralegal">Community Legal Paralegal</option>
+              <option value="Women's Wing & Widow Welfare Lead">Women's Wing &amp; Widow Welfare Lead</option>
+              <option value="Haqdar Govt Schemes Coordinator">Haqdar Govt Schemes Coordinator</option>
+              <option value="Medical & Hospital Desk Coordinator">Medical &amp; Hospital Desk Coordinator</option>
+              <option value="Baitul Maal Treasurer & Auditor">Baitul Maal Treasurer &amp; Auditor</option>
+              <option value="Masjid Elder & Verification Advisor">Masjid Elder &amp; Verification Advisor</option>
+              <option value="Youth Field Volunteer">Youth Field Volunteer</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Engagement Type</label>
+            <select id="memberStatus" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="Paid Fellow">Paid Fellow (Stipend)</option>
+              <option value="Active Volunteer">Active Volunteer</option>
+              <option value="Advisory Panel">Advisory Panel</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeMemberModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-sm">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    function updateEvidenceCount() {
-      const checked = document.querySelectorAll('.ev-check:checked').length;
-      document.getElementById('evidence-count').textContent = `${checked}/4 Ready`;
-    }
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastMsg">Saved!</span>
+  </div>
 
-    function triggerPublicSOS() {
-      openIntakeWithCategory('Type 5: Legal Aid / Communal Victimization SOS');
-      showToast('Emergency Legal SOS Portal opened. Fill basic location details to alert the nearest District Advocate.', 'danger');
-    }
-
-    // =========================================================================
-    // 7. CUSTOM TOAST NOTIFICATION SYSTEM (No alert() used)
-    // =========================================================================
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const bgClass = type === 'danger'
-        ? 'bg-red-900 border-red-700 text-white'
-        : 'bg-emerald-900 border-emerald-700 text-white';
-      const iconName = type === 'danger' ? 'siren' : 'check-circle-2';
-
-      toast.className = `pointer-events-auto flex items-start gap-3 p-4 rounded-2xl border shadow-xl ${bgClass} fade-in`;
-      toast.innerHTML = `
-        <i data-lucide="${iconName}" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
-        <div class="text-xs sm:text-sm font-medium leading-snug flex-grow">${message}</div>
-        <button onclick="this.parentElement.remove()" class="text-white/70 hover:text-white">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      `;
-      container.appendChild(toast);
-      lucide.createIcons();
-
-      setTimeout(() => {
-        if (toast.parentElement) toast.remove();
-      }, 5500);
-    }
-
-    // =========================================================================
-    // 8. INITIALIZATION ON PAGE LOAD
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      renderLedger('all');
-      updateDynamicFormFields();
-      renderCasesQueue();
-      renderRoutine('all');
-      checkSchemeEligibility();
-      lucide.createIcons();
-    });
-  </script>
+  <script src="app.js"></script>
 </body>
+</html>
+ 
