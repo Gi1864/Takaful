@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohalla Mitra — National Baitul Maal &amp; Community Directory</title>
+  <title>Takaful India — Federated Mohalla Baitul Maal &amp; Legal Aid Network</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
@@ -19,11 +19,13 @@
           24/7 Legal &amp; Crisis SOS Helpline: 1800-890-7860
         </span>
         <span class="hidden md:inline text-emerald-400">|</span>
-        <span class="hidden md:inline text-emerald-200">Section 8 National NGO &amp; Federated Mohalla Network</span>
+        <span class="hidden md:inline text-emerald-200">Takaful India Foundation · Mutual Solidarity, Baitul Maal &amp; Legal Protection</span>
       </div>
       <div class="flex items-center gap-3">
-        <span class="text-emerald-300 text-[11px]"><i class="fa-solid fa-database mr-1"></i>Local Browser Storage Active</span>
-        <button onclick="resetDemoData()" class="text-[11px] underline text-emerald-300 hover:text-white transition">Reset Demo Data</button>
+        <button onclick="toggleCentralAdminMode()" id="adminModeBtn" class="text-[11px] bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-emerald-200 px-2.5 py-0.5 rounded-md transition">
+          <i class="fa-solid fa-user-shield mr-1"></i>Central NGO Admin: OFF
+        </button>
+        <button onclick="resetDemoData()" class="text-[11px] underline text-emerald-300 hover:text-white transition">Reset Demo</button>
       </div>
     </div>
   </div>
@@ -34,31 +36,31 @@
       <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
         <!-- Brand -->
         <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('communities')">
-          <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-emerald-800 text-amber-300 flex items-center justify-center shadow-md border border-emerald-700">
             <i class="fa-solid fa-mosque text-lg"></i>
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Mohalla Mitra</h1>
-              <span class="text-[11px] font-semibold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">National Network</span>
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Takaful India</h1>
+              <span class="text-[11px] font-semibold uppercase tracking-wider bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full">تکافل انڈیا</span>
             </div>
-            <p class="text-xs text-slate-500">Federated Baitul Maal, Volunteer Rosters, Govt Schemes &amp; Legal Aid</p>
+            <p class="text-xs text-slate-500">Self-Registered Mohalla Chapters, Volunteer Rosters, Haqdar &amp; Legal SOS</p>
           </div>
         </div>
 
         <!-- Navigation Tabs -->
         <nav class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-          <button onclick="switchTab('communities')" id="tab-communities" class="nav-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-emerald-700 text-white shadow-sm">
+          <button onclick="switchTab('communities')" id="tab-communities" class="nav-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-emerald-800 text-white shadow-sm">
             <i class="fa-solid fa-people-roof"></i>
-            <span>Community Accounts</span>
+            <span>Mohalla Chapters</span>
           </button>
           <button onclick="switchTab('overview')" id="tab-overview" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition flex items-center gap-2">
             <i class="fa-solid fa-chart-pie"></i>
-            <span>National Ledger</span>
+            <span>Baitul Maal Ledger</span>
           </button>
           <button onclick="switchTab('citizen')" id="tab-citizen" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition flex items-center gap-2">
             <i class="fa-solid fa-scale-balanced"></i>
-            <span>Schemes &amp; Legal SOS</span>
+            <span>Haqdar &amp; Legal SOS</span>
           </button>
         </nav>
       </div>
@@ -69,28 +71,28 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
     <!-- ========================================================= -->
-    <!-- TAB 1: COMMUNITY ACCOUNTS DIRECTORY & ACCOUNT DETAIL VIEW -->
+    <!-- TAB 1: MOHALLA CHAPTERS DIRECTORY & SELF-ONBOARDING       -->
     <!-- ========================================================= -->
     <section id="view-communities" class="space-y-6">
 
       <!-- DIRECTORY LIST VIEW -->
       <div id="community-directory-view" class="space-y-6">
-        <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+        <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
           <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div class="max-w-2xl space-y-2">
-              <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-white/15 text-emerald-100 px-3 py-1 rounded-full">
-                Mohalla-Level Federated Accounts
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-white/15 text-amber-300 px-3 py-1 rounded-full">
+                Takaful India · Bottom-Up Mutual Guarantee Network
               </span>
               <h2 class="text-2xl sm:text-3xl font-bold leading-tight">
-                Community Accounts &amp; Ground Teams
+                Are You a Mohalla Head or Masjid Lead?
               </h2>
               <p class="text-emerald-100 text-sm leading-relaxed">
-                Open any Mohalla account to view its complete roster of 5–10+ community volunteers &amp; fellows (name, phone number, education qualification, designation) and manage the live Community Needs Desk.
+                Register your own Mohalla chapter directly, set your chapter PIN, add your 5–10 local Takaful volunteers (with phone numbers, qualifications &amp; designations), and log families needing food, medical, govt scheme, or legal help.
               </p>
             </div>
-            <div class="flex flex-wrap gap-3 shrink-0">
-              <button onclick="openNewCommunityModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2">
-                <i class="fa-solid fa-plus"></i> Register New Mohalla Account
+            <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+              <button onclick="openNewCommunityModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm px-5 py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-mosque"></i> Register Your Mohalla (Head Self-Signup)
               </button>
             </div>
           </div>
@@ -103,11 +105,16 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
           <div class="relative w-full sm:w-96">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
-            <input type="text" id="communitySearch" oninput="renderCommunityCards()" placeholder="Search Mohalla name, city, state, or Masjid..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none" />
+            <input type="text" id="communitySearch" oninput="renderCommunityCards()" placeholder="Search Mohalla, Mohalla Head, city, or Masjid..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none" />
           </div>
           <div class="flex items-center gap-2 w-full sm:w-auto">
-            <select id="stateFilter" onchange="renderCommunityCards()" class="w-full sm:w-48 px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-emerald-600 outline-none">
-              <option value="ALL">All States / Regions</option>
+            <select id="kycFilter" onchange="renderCommunityCards()" class="w-1/2 sm:w-44 px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-emerald-600 outline-none">
+              <option value="ALL">All Statuses</option>
+              <option value="Verified">Verified Chapters</option>
+              <option value="Pending KYC">Pending Central KYC</option>
+            </select>
+            <select id="stateFilter" onchange="renderCommunityCards()" class="w-1/2 sm:w-44 px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-emerald-600 outline-none">
+              <option value="ALL">All States</option>
             </select>
           </div>
         </div>
@@ -119,13 +126,14 @@
       <!-- SINGLE COMMUNITY ACCOUNT DETAIL VIEW -->
       <div id="community-detail-view" class="hidden space-y-6 fade-in">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <button onclick="closeCommunityAccount()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-emerald-700 bg-white border border-slate-200 px-4 py-2 rounded-xl shadow-sm transition">
-            <i class="fa-solid fa-arrow-left"></i> Back to All Community Accounts
+          <button onclick="closeCommunityAccount()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-emerald-800 bg-white border border-slate-200 px-4 py-2 rounded-xl shadow-sm transition">
+            <i class="fa-solid fa-arrow-left"></i> Back to All Mohalla Chapters
           </button>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span id="detail-account-code" class="text-xs font-mono font-bold bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg"></span>
-            <button onclick="deleteCurrentCommunity()" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-lg transition">
-              <i class="fa-solid fa-trash-can mr-1"></i> Delete Account
+            <button id="detail-lock-btn" onclick="toggleChapterLock()" class="text-xs font-bold px-3 py-1.5 rounded-lg border transition"></button>
+            <button id="detail-verify-btn" onclick="toggleCentralVerification()" class="hidden text-xs font-bold bg-sky-700 hover:bg-sky-800 text-white px-3 py-1.5 rounded-lg transition">
+              <i class="fa-solid fa-badge-check mr-1"></i>Approve Central KYC
             </button>
           </div>
         </div>
@@ -136,13 +144,15 @@
             <div>
               <div class="flex flex-wrap items-center gap-2.5">
                 <h2 id="detail-mohalla-name" class="text-2xl font-bold text-slate-900"></h2>
-                <span id="detail-state-badge" class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full"></span>
+                <span id="detail-state-badge" class="text-xs font-semibold bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full"></span>
+                <span id="detail-kyc-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
               </div>
-              <p id="detail-anchor-info" class="text-sm text-slate-500 mt-1"></p>
+              <p id="detail-anchor-info" class="text-sm text-slate-500 mt-1.5"></p>
+              <p id="detail-head-info" class="text-xs text-emerald-800 font-semibold mt-1"></p>
             </div>
             <div class="grid grid-cols-3 gap-3 text-center">
               <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
-                <div class="text-[11px] font-semibold uppercase text-slate-500">Team Size</div>
+                <div class="text-[11px] font-semibold uppercase text-slate-500">Takaful Team</div>
                 <div id="detail-stat-members" class="text-xl font-bold text-slate-900">0</div>
               </div>
               <div class="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
@@ -150,16 +160,16 @@
                 <div id="detail-stat-open" class="text-xl font-bold text-amber-900">0</div>
               </div>
               <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5">
-                <div class="text-[11px] font-semibold uppercase text-emerald-800">Zakat Pool</div>
-                <div id="detail-stat-balance" class="text-xl font-bold text-emerald-900">₹0</div>
+                <div class="text-[11px] font-semibold uppercase text-emerald-800">Baitul Maal</div>
+                <div id="detail-stat-balance" class="text-xl font-bold text-emerald-950">₹0</div>
               </div>
             </div>
           </div>
           <div class="pt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
             <div id="detail-households-info"></div>
-            <div class="flex items-center gap-2">
-              <span class="text-slate-400">Update Local Baitul Maal Balance:</span>
-              <button onclick="adjustCommunityFund()" class="text-emerald-700 font-semibold hover:underline"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit Fund Balance</button>
+            <div class="flex items-center gap-3">
+              <button onclick="adjustCommunityFund()" class="text-emerald-800 font-semibold hover:underline"><i class="fa-solid fa-pen-to-square mr-1"></i>Update Baitul Maal Balance</button>
+              <button onclick="deleteCurrentCommunity()" class="text-rose-600 font-semibold hover:underline"><i class="fa-solid fa-trash-can mr-1"></i>Delete Chapter</button>
             </div>
           </div>
         </div>
@@ -169,12 +179,12 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                <i class="fa-solid fa-id-card-clip text-emerald-700"></i>
-                <span>Community Volunteers &amp; Fellows Roster</span>
+                <i class="fa-solid fa-id-card-clip text-emerald-800"></i>
+                <span>Mohalla Head &amp; Takaful Volunteers Roster</span>
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">Complete directory of all 5–10+ committee members, paralegals, and ground workers with phone numbers, education qualifications, and designations.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Managed by the Mohalla Head: lists all 5–10+ committee members, paralegals, and ground workers with phone numbers, education qualifications, and designations.</p>
             </div>
-            <button onclick="openMemberModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2 self-start sm:self-auto">
+            <button onclick="openMemberModal()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2 self-start sm:self-auto">
               <i class="fa-solid fa-user-plus"></i> Add Volunteer / Member
             </button>
           </div>
@@ -203,9 +213,9 @@
             <div>
               <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
                 <i class="fa-solid fa-hand-holding-heart text-amber-600"></i>
-                <span>Community Needs &amp; Help Desk (Self-Managed Log)</span>
+                <span>Mohalla Khidmat &amp; Needs Desk (Self-Managed Log)</span>
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">Add and track families or individuals in this Mohalla who need food rations, medical aid, legal protection, or government scheme help.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Log families or individuals in this Mohalla needing Zakat rations, medical aid, legal protection, or govt scheme help.</p>
             </div>
             <div class="flex flex-wrap gap-1.5">
               <button onclick="filterCommunityNeeds('ALL')" id="need-filter-ALL" class="need-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">All</button>
@@ -219,7 +229,7 @@
           <!-- Quick Add Need Form -->
           <form onsubmit="addCommunityNeed(event)" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
             <div class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-              <i class="fa-solid fa-plus-circle text-emerald-700"></i> Add Person / Family Needing Help in This Mohalla
+              <i class="fa-solid fa-plus-circle text-emerald-800"></i> Add Person / Family Needing Help in This Mohalla
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div>
@@ -258,7 +268,7 @@
               </div>
               <div class="flex gap-2">
                 <select id="needAssignedTo" class="w-1/2 px-2.5 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none"></select>
-                <button type="submit" class="w-1/2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs py-2 px-3 rounded-lg shadow-sm transition">
+                <button type="submit" class="w-1/2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs py-2 px-3 rounded-lg shadow-sm transition">
                   + Add to Desk
                 </button>
               </div>
@@ -276,23 +286,23 @@
     <!-- ========================================================= -->
     <section id="view-overview" class="hidden space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <h2 class="text-xl font-bold text-slate-900 mb-1">Hub-and-Spoke Federated Architecture</h2>
-        <p class="text-xs text-slate-500 mb-5">How every Mohalla account reports into the District Legal/Medical Node and National Section 8 NGO.</p>
+        <h2 class="text-xl font-bold text-slate-900 mb-1">Takaful India — Bottom-Up Federated Governance</h2>
+        <p class="text-xs text-slate-500 mb-5">Mohalla Heads self-register their neighborhoods; Takaful India HQ verifies KYC, audits Zakat/Sadaqah, and deploys legal &amp; CSR support.</p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-5">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Layer 1 · Ground Spokes</span>
-            <h3 class="text-base font-bold text-slate-900 mt-1">Mohalla Accounts (5–10 Members)</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Each neighborhood maintains a verified roster of elders, women leads, doctors, and paid Fellows running daily triage and Friday Haqdar camps.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Step 1 · Mohalla Self-Signup</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">Mohalla Head Creates Chapter</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">A trusted local leader or Masjid Secretary creates the Mohalla account with a Chapter PIN and adds 5–10 local Takaful volunteers.</p>
           </div>
           <div class="rounded-xl border border-sky-200 bg-sky-50/60 p-5">
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Layer 2 · District Node</span>
-            <h3 class="text-base font-bold text-slate-900 mt-1">District Coordinator &amp; Legal Panel</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Verifies high-value medical/Zakat escalations, deploys empanelled advocates for police station/DLSA visits, and audits local registers.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Step 2 · Central KYC &amp; Vetting</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">District Coordinator Verification</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Takaful India verifies the Mohalla Head’s credentials and anchor Masjid, upgrading the chapter to Verified status for Zakat grants &amp; legal backing.</p>
           </div>
           <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-5">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Layer 3 · National NGO</span>
-            <h3 class="text-base font-bold text-slate-900 mt-1">Section 8 Central Treasury (12A/80G)</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Maintains strict firewall between Zakat (100% direct beneficiary relief) and Sadaqah/CSR (Fellow stipends, software, and legal aid clinics).</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Step 3 · Zakat &amp; Legal Escalation</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">Takaful Central Baitul Maal</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">100% ring-fenced Zakat goes directly to verified widows/patients/students; Sadaqah/CSR funds legal aid clinics and fellow stipends.</p>
           </div>
         </div>
       </div>
@@ -301,7 +311,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
-            <h3 class="text-lg font-bold text-slate-900">National Zakat &amp; Sadaqah/CSR Audit Ledger</h3>
+            <h3 class="text-lg font-bold text-slate-900">Takaful India — Zakat &amp; Sadaqah/CSR Audit Ledger</h3>
             <p class="text-xs text-slate-500">Strict Shariah &amp; statutory accounting segregation across all Mohalla chapters.</p>
           </div>
           <div class="flex gap-2">
@@ -315,7 +325,7 @@
             <thead>
               <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
                 <th class="py-3 px-3">Date</th>
-                <th class="py-3 px-3">Mohalla / Chapter</th>
+                <th class="py-3 px-3">Mohalla Chapter</th>
                 <th class="py-3 px-3">Particulars</th>
                 <th class="py-3 px-3">Fund Account</th>
                 <th class="py-3 px-3 text-right">Amount (₹)</th>
@@ -332,15 +342,14 @@
     <!-- ========================================================= -->
     <section id="view-citizen" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Government Scheme Eligibility Checker -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
               <i class="fa-solid fa-landmark text-lg"></i>
             </div>
             <div>
-              <h2 class="text-lg font-bold text-slate-900">Friday "Haqdar" Scheme Matcher</h2>
-              <p class="text-xs text-slate-500">Used by Mohalla Fellows to unlock state benefits before spending Zakat.</p>
+              <h2 class="text-lg font-bold text-slate-900">Friday "Haqdar" Govt Scheme Matcher</h2>
+              <p class="text-xs text-slate-500">Help residents claim state entitlements before using Baitul Maal Zakat.</p>
             </div>
           </div>
 
@@ -368,7 +377,6 @@
           <div id="schemeResults" class="space-y-2.5 pt-2"></div>
         </div>
 
-        <!-- Legal Rapid Response & Evidence Checklist -->
         <div class="bg-white rounded-2xl border border-rose-200 p-6 shadow-sm space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
@@ -404,46 +412,80 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- MODAL 1: REGISTER NEW MOHALLA ACCOUNT                     -->
+  <!-- MODAL 1: MOHALLA HEAD SELF-REGISTRATION                   -->
   <!-- ========================================================= -->
-  <div id="newCommunityModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+  <div id="newCommunityModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-8">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-lg font-bold text-slate-900">Register New Mohalla Account</h3>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Register Your Mohalla Chapter</h3>
+          <p class="text-xs text-slate-500">Created directly by the Mohalla Head · Submitted to Takaful India HQ for KYC verification</p>
+        </div>
         <button onclick="closeNewCommunityModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
-      <form onsubmit="createCommunityAccount(event)" class="space-y-3 text-sm">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Mohalla / Neighborhood Name *</label>
-          <input type="text" id="newMohallaName" required placeholder="e.g., Zakir Nagar Ward 12" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
+
+      <form onsubmit="createCommunityAccount(event)" class="space-y-3.5 text-sm">
+        <!-- Mohalla Details -->
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">1. Mohalla &amp; Masjid Details</div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">City / District *</label>
-            <input type="text" id="newMohallaCity" required placeholder="e.g., Kishanganj" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Mohalla / Neighborhood Name *</label>
+            <input type="text" id="newMohallaName" required placeholder="e.g., Zakir Nagar Ward 12" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">State *</label>
-            <input type="text" id="newMohallaState" required placeholder="e.g., Bihar" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">City / District *</label>
+              <input type="text" id="newMohallaCity" required placeholder="e.g., Kishanganj" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">State *</label>
+              <input type="text" id="newMohallaState" required placeholder="e.g., Bihar" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Anchor Masjid / Center *</label>
+              <input type="text" id="newMohallaAnchor" required placeholder="e.g., Jama Masjid Welfare Desk" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Households</label>
+              <input type="number" id="newMohallaHouseholds" value="350" min="30" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Anchor Masjid / Community Center *</label>
-          <input type="text" id="newMohallaAnchor" required placeholder="e.g., Jama Masjid Welfare Desk, Main Road" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Households Covered</label>
-            <input type="number" id="newMohallaHouseholds" value="350" min="50" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+
+        <!-- Mohalla Head Profile (Auto-added as Member #1) -->
+        <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-3">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-900">2. Mohalla Head Credentials (Your Profile)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Mohalla Head Full Name *</label>
+              <input type="text" id="headName" required placeholder="e.g., Maulana / Dr. / Haji..." class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number (For KYC Call) *</label>
+              <input type="tel" id="headPhone" required placeholder="e.g., +91 98350 XXXXX" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Initial Zakat Balance (₹)</label>
-            <input type="number" id="newMohallaBalance" value="25000" min="0" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Education Qualification *</label>
+              <input type="text" id="headEducation" required placeholder="e.g., Fazil / M.A. / B.Com" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Initial Baitul Maal (₹)</label>
+              <input type="number" id="newMohallaBalance" value="0" min="0" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Set 4-Digit Chapter PIN *</label>
+              <input type="text" id="headPin" required maxlength="4" pattern="\d{4}" placeholder="e.g., 7860" class="w-full px-3 py-2 text-xs font-mono bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
           </div>
         </div>
-        <div class="pt-2 flex justify-end gap-2">
+
+        <div class="pt-1 flex justify-end gap-2">
           <button type="button" onclick="closeNewCommunityModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-xl">Cancel</button>
-          <button type="submit" class="px-5 py-2 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-sm">Create Account</button>
+          <button type="submit" class="px-5 py-2.5 text-xs font-bold text-white bg-emerald-800 hover:bg-emerald-900 rounded-xl shadow-sm">Create My Mohalla Account</button>
         </div>
       </form>
     </div>
@@ -455,7 +497,7 @@
   <div id="memberModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 id="memberModalTitle" class="text-lg font-bold text-slate-900">Add Community Volunteer / Fellow</h3>
+        <h3 id="memberModalTitle" class="text-lg font-bold text-slate-900">Add Takaful Volunteer / Fellow</h3>
         <button onclick="closeMemberModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <form onsubmit="saveMember(event)" class="space-y-3 text-sm">
@@ -478,6 +520,7 @@
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Designation / Role *</label>
             <select id="memberDesignation" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="Mohalla Head / Chapter Sadr">Mohalla Head / Chapter Sadr</option>
               <option value="Paid Mohalla Fellow (Full Triage)">Paid Mohalla Fellow (Full Triage)</option>
               <option value="Community Legal Paralegal">Community Legal Paralegal</option>
               <option value="Women's Wing & Widow Welfare Lead">Women's Wing &amp; Widow Welfare Lead</option>
@@ -485,12 +528,13 @@
               <option value="Medical & Hospital Desk Coordinator">Medical &amp; Hospital Desk Coordinator</option>
               <option value="Baitul Maal Treasurer & Auditor">Baitul Maal Treasurer &amp; Auditor</option>
               <option value="Masjid Elder & Verification Advisor">Masjid Elder &amp; Verification Advisor</option>
-              <option value="Youth Field Volunteer">Youth Field Volunteer</option>
+              <option value="Youth Takaful Field Volunteer">Youth Takaful Field Volunteer</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Engagement Type</label>
             <select id="memberStatus" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="Mohalla Head">Mohalla Head</option>
               <option value="Paid Fellow">Paid Fellow (Stipend)</option>
               <option value="Active Volunteer">Active Volunteer</option>
               <option value="Advisory Panel">Advisory Panel</option>
@@ -499,7 +543,7 @@
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeMemberModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-xl">Cancel</button>
-          <button type="submit" class="px-5 py-2 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-sm">Save Member</button>
+          <button type="submit" class="px-5 py-2 text-xs font-bold text-white bg-emerald-800 hover:bg-emerald-900 rounded-xl shadow-sm">Save Member</button>
         </div>
       </form>
     </div>
@@ -514,4 +558,3 @@
   <script src="app.js"></script>
 </body>
 </html>
- 
