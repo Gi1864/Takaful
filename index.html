@@ -87,7 +87,7 @@
                 Are You a Community Head or Masjid Lead?
               </h2>
               <p class="text-emerald-100 text-sm leading-relaxed">
-                Register your own Community Center directly, set your Center PIN, add your 5–10 local Takaful volunteers (with phone numbers, qualifications &amp; designations), and log families needing food, medical, govt scheme, or legal help.
+                Register your own Community Center directly, set your Center PIN, maintain your neighborhood demographic profile &amp; happenings log, add local volunteers, and track families needing assistance.
               </p>
             </div>
             <div class="flex flex-col sm:flex-row gap-3 shrink-0">
@@ -138,8 +138,8 @@
           </div>
         </div>
 
-        <!-- Account Header Card -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <!-- Account Header & Community Profile Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
             <div>
               <div class="flex flex-wrap items-center gap-2.5">
@@ -165,16 +165,87 @@
               </div>
             </div>
           </div>
-          <div class="pt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+
+          <!-- Community Demographic & Socio-Economic Snapshot -->
+          <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                <i class="fa-solid fa-chart-simple text-emerald-800"></i>
+                Community Demographic &amp; Socio-Economic Profile
+              </span>
+              <button onclick="openProfileModal()" class="text-xs font-bold text-emerald-800 hover:text-emerald-950 bg-emerald-100/80 hover:bg-emerald-200/80 px-3 py-1 rounded-lg transition flex items-center gap-1.5">
+                <i class="fa-solid fa-pen-to-square"></i> Update Center Profile
+              </button>
+            </div>
+            <div id="detail-profile-metrics" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+            <p id="detail-profile-notes" class="text-xs text-slate-600 hidden"></p>
+          </div>
+
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
             <div id="detail-households-info"></div>
-            <div class="flex items-center gap-3">
-              <button onclick="adjustCommunityFund()" class="text-emerald-800 font-semibold hover:underline"><i class="fa-solid fa-pen-to-square mr-1"></i>Update Baitul Maal Balance</button>
+            <div class="flex flex-wrap items-center gap-4">
+              <button onclick="adjustCommunityFund()" class="text-emerald-800 font-semibold hover:underline"><i class="fa-solid fa-wallet mr-1"></i>Update Baitul Maal Balance</button>
+              <button onclick="openProfileModal()" class="text-sky-700 font-semibold hover:underline"><i class="fa-solid fa-users-gear mr-1"></i>Edit Community Profile</button>
               <button onclick="deleteCurrentCommunity()" class="text-rose-600 font-semibold hover:underline"><i class="fa-solid fa-trash-can mr-1"></i>Delete Center</button>
             </div>
           </div>
         </div>
 
-        <!-- SECTION A: VOLUNTEER & FELLOW ROSTER -->
+        <!-- SECTION A: CENTER HAPPENINGS & ACTIVITY UPDATES -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-bullhorn text-emerald-800"></i>
+                <span>Center Happenings &amp; Ground Activity Log</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Post recent camps, Zakat distributions, medical drives, scholarship workshops, or urgent community announcements.</p>
+            </div>
+          </div>
+
+          <!-- Post New Happening Form -->
+          <form onsubmit="addCommunityHappening(event)" class="bg-emerald-50/50 border border-emerald-200/80 rounded-xl p-4 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-calendar-plus"></i> Post New Happening / Update
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Headline / Activity Title *</label>
+                <input type="text" id="hapTitle" required placeholder="e.g., Friday Haqdar Camp: 32 Ayushman Cards Issued" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Activity Type *</label>
+                <select id="hapType" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none">
+                  <option value="Welfare & Ration Drive">Welfare &amp; Ration Drive</option>
+                  <option value="Haqdar & Education Camp">Haqdar &amp; Education Camp</option>
+                  <option value="Medical & Health Camp">Medical &amp; Health Camp</option>
+                  <option value="Legal Aid & Peace Meeting">Legal Aid &amp; Peace Meeting</option>
+                  <option value="General Announcement">General Announcement</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Date *</label>
+                <input type="date" id="hapDate" required class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-3 items-end">
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Details &amp; Outcome *</label>
+                <input type="text" id="hapDetails" required placeholder="Describe what happened, how many families benefited, or upcoming schedule..." class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none" />
+              </div>
+              <div>
+                <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs py-2.5 px-4 rounded-lg shadow-sm transition">
+                  + Publish Update
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Happenings Timeline List -->
+          <div id="detail-happenings-list" class="space-y-3"></div>
+        </div>
+
+        <!-- SECTION B: VOLUNTEER & FELLOW ROSTER -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -182,7 +253,7 @@
                 <i class="fa-solid fa-id-card-clip text-emerald-800"></i>
                 <span>Community Head &amp; Takaful Volunteers Roster</span>
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">Managed by the Community Head: lists all 5–10+ committee members, paralegals, and ground workers with phone numbers, education qualifications, and designations.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Managed by the Community Head: lists all committee members, paralegals, and ground workers with phone numbers, education qualifications, and designations.</p>
             </div>
             <button onclick="openMemberModal()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2 self-start sm:self-auto">
               <i class="fa-solid fa-user-plus"></i> Add Volunteer / Member
@@ -207,7 +278,7 @@
           </div>
         </div>
 
-        <!-- SECTION B: UNIFIED COMMUNITY NEEDS & HELP DESK -->
+        <!-- SECTION C: UNIFIED COMMUNITY NEEDS & HELP DESK -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
@@ -292,7 +363,7 @@
           <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-5">
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Step 1 · Community Self-Signup</span>
             <h3 class="text-base font-bold text-slate-900 mt-1">Community Head Creates Center</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">A trusted local leader or Masjid Secretary creates the Community account with a Center PIN and adds 5–10 local Takaful volunteers.</p>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">A trusted local leader or Masjid Secretary creates the Community account with a Center PIN, logs demographic metrics, and adds local Takaful volunteers.</p>
           </div>
           <div class="rounded-xl border border-sky-200 bg-sky-50/60 p-5">
             <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Step 2 · Central KYC &amp; Vetting</span>
@@ -449,7 +520,26 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Households</label>
-              <input type="number" id="newMohallaHouseholds" value="350" min="30" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+              <input type="number" id="newMohallaHouseholds" value="350" min="10" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+          <!-- Initial Demographic Profile -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Graduates</label>
+              <input type="number" id="newGraduates" value="0" min="0" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Doctors</label>
+              <input type="number" id="newDoctors" value="0" min="0" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">BPL Families</label>
+              <input type="number" id="newBpl" value="0" min="0" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Widows / Orphans</label>
+              <input type="number" id="newWidows" value="0" min="0" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
             </div>
           </div>
         </div>
@@ -544,6 +634,68 @@
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeMemberModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-xl">Cancel</button>
           <button type="submit" class="px-5 py-2 text-xs font-bold text-white bg-emerald-800 hover:bg-emerald-900 rounded-xl shadow-sm">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: UPDATE COMMUNITY PROFILE & DEMOGRAPHICS          -->
+  <!-- ========================================================= -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-8">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Update Center Profile &amp; Demographics</h3>
+          <p class="text-xs text-slate-500">Maintain accurate neighborhood numbers (graduates, doctors, BPL families, etc.)</p>
+        </div>
+        <button onclick="closeProfileModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <form onsubmit="saveCommunityProfile(event)" class="space-y-3.5 text-sm">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Total Households</label>
+            <input type="number" id="profHouseholds" min="0" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Graduates</label>
+            <input type="number" id="profGraduates" min="0" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Doctors</label>
+            <input type="number" id="profDoctors" min="0" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">BPL Families</label>
+            <input type="number" id="profBpl" min="0" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Widows / Orphans</label>
+            <input type="number" id="profWidows" min="0" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Lawyers / Teachers</label>
+            <input type="number" id="profProfessionals" min="0" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Optional Custom Metric (e.g., Artisans, Madrasas, Elderly)</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input type="text" id="profCustomLabel" placeholder="Label (e.g., Students in College)" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+            <input type="number" id="profCustomValue" min="0" placeholder="Count (e.g., 45)" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Community Summary / Key Priorities</label>
+          <textarea id="profNotes" rows="2" placeholder="e.g., Primary focus on girls' higher education, Ayushman enrollment for BPL families, and widow pension linkage..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+        </div>
+
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" onclick="closeProfileModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 text-xs font-bold text-white bg-emerald-800 hover:bg-emerald-900 rounded-xl shadow-sm">Save Center Profile</button>
         </div>
       </form>
     </div>
