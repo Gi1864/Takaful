@@ -1,9 +1,9 @@
-const STORAGE_KEY = 'ansar_ul_mohalla_v3';
+const STORAGE_KEY = 'takaful_india_community_v3';
 
 const DEFAULT_COMMUNITIES = [
   {
-    id: 'AM-DEL-01',
-    name: 'Batla House & Okhla Vihar Chapter',
+    id: 'TI-DEL-01',
+    name: 'Batla House & Okhla Vihar Center',
     city: 'New Delhi',
     state: 'Delhi',
     anchor: 'Noor Masjid Welfare Room, Jamia Nagar',
@@ -14,8 +14,8 @@ const DEFAULT_COMMUNITIES = [
     pin: '1111',
     kycStatus: 'Verified',
     members: [
-      { id: 'M1', name: 'Maulana Salman Nadwi', phone: '+91 99581 12098', education: 'Alimiyat & Fazil (Nadwatul Ulama)', designation: 'Mohalla Head / Chapter Sadr', status: 'Mohalla Head' },
-      { id: 'M2', name: 'Zaid Siddiqui', phone: '+91 98114 22910', education: 'M.A. Social Work (Jamia)', designation: 'Paid Mohalla Fellow (Full Triage)', status: 'Paid Fellow' },
+      { id: 'M1', name: 'Maulana Salman Nadwi', phone: '+91 99581 12098', education: 'Alimiyat & Fazil (Nadwatul Ulama)', designation: 'Community Head / Center Sadr', status: 'Community Head' },
+      { id: 'M2', name: 'Zaid Siddiqui', phone: '+91 98114 22910', education: 'M.A. Social Work (Jamia)', designation: 'Paid Community Fellow (Full Triage)', status: 'Paid Fellow' },
       { id: 'M3', name: 'Adv. Farah Naaz', phone: '+91 98710 55412', education: 'B.A. LL.B. (Hons)', designation: 'Community Legal Paralegal', status: 'Paid Fellow' },
       { id: 'M4', name: 'Dr. Imran Qureshi', phone: '+91 99102 33819', education: 'MBBS, MD (General Medicine)', designation: 'Medical & Hospital Desk Coordinator', status: 'Active Volunteer' },
       { id: 'M5', name: 'Rukhsana Parveen', phone: '+91 98188 71204', education: 'M.A. Sociology', designation: "Women's Wing & Widow Welfare Lead", status: 'Active Volunteer' },
@@ -29,8 +29,8 @@ const DEFAULT_COMMUNITIES = [
     ]
   },
   {
-    id: 'AM-BIH-02',
-    name: 'Paschim Pali & Line Para Chapter',
+    id: 'TI-BIH-02',
+    name: 'Paschim Pali & Line Para Center',
     city: 'Kishanganj',
     state: 'Bihar',
     anchor: 'Markazi Masjid Community Hall, Kishanganj',
@@ -41,8 +41,8 @@ const DEFAULT_COMMUNITIES = [
     pin: '2222',
     kycStatus: 'Verified',
     members: [
-      { id: 'M21', name: 'Master Rafiqul Islam', phone: '+91 94318 20941', education: 'M.Sc. (Retd. Headmaster)', designation: 'Mohalla Head / Chapter Sadr', status: 'Mohalla Head' },
-      { id: 'M22', name: 'Kamran Alam', phone: '+91 94312 88410', education: 'M.A. Economics', designation: 'Paid Mohalla Fellow (Full Triage)', status: 'Paid Fellow' },
+      { id: 'M21', name: 'Master Rafiqul Islam', phone: '+91 94318 20941', education: 'M.Sc. (Retd. Headmaster)', designation: 'Community Head / Center Sadr', status: 'Community Head' },
+      { id: 'M22', name: 'Kamran Alam', phone: '+91 94312 88410', education: 'M.A. Economics', designation: 'Paid Community Fellow (Full Triage)', status: 'Paid Fellow' },
       { id: 'M23', name: 'Adv. Nazia Tabassum', phone: '+91 99342 11904', education: 'LL.B. (Patna University)', designation: 'Community Legal Paralegal', status: 'Paid Fellow' },
       { id: 'M24', name: 'Tarique Anwar', phone: '+91 91234 77612', education: 'M.Com, CA Inter', designation: 'Baitul Maal Treasurer & Auditor', status: 'Active Volunteer' },
       { id: 'M25', name: 'Dr. Shamim Akhtar', phone: '+91 94310 55219', education: 'BUMS, Diploma in Public Health', designation: 'Medical & Hospital Desk Coordinator', status: 'Active Volunteer' },
@@ -54,8 +54,8 @@ const DEFAULT_COMMUNITIES = [
     ]
   },
   {
-    id: 'AM-UP-03',
-    name: 'Maulviganj & Aminabad Ansar Circle',
+    id: 'TI-UP-03',
+    name: 'Maulviganj & Aminabad Takaful Circle',
     city: 'Lucknow',
     state: 'Uttar Pradesh',
     anchor: 'Chhoti Masjid Reading Room, Maulviganj',
@@ -66,7 +66,7 @@ const DEFAULT_COMMUNITIES = [
     pin: '3333',
     kycStatus: 'Verified',
     members: [
-      { id: 'M31', name: 'Hamza Rizvi', phone: '+91 94150 78123', education: 'MSW (Lucknow University)', designation: 'Mohalla Head / Chapter Sadr', status: 'Mohalla Head' },
+      { id: 'M31', name: 'Hamza Rizvi', phone: '+91 94150 78123', education: 'MSW (Lucknow University)', designation: 'Community Head / Center Sadr', status: 'Community Head' },
       { id: 'M32', name: 'Adv. Suhail Ahmad', phone: '+91 98390 44129', education: 'LL.M. Constitutional Law', designation: 'Community Legal Paralegal', status: 'Paid Fellow' },
       { id: 'M33', name: 'Dr. Ayesha Siddiqua', phone: '+91 94152 60981', education: 'BDS, Hospital Admin', designation: 'Medical & Hospital Desk Coordinator', status: 'Active Volunteer' },
       { id: 'M34', name: 'Zeenat Begum', phone: '+91 98381 22014', education: 'B.A. (Chikankari Artisan Lead)', designation: "Women's Wing & Widow Welfare Lead", status: 'Active Volunteer' },
@@ -77,7 +77,7 @@ const DEFAULT_COMMUNITIES = [
     ]
   },
   {
-    id: 'AM-MH-04',
+    id: 'TI-MH-04',
     name: 'Kausa & Amrut Nagar Baitul Maal',
     city: 'Mumbra (Thane)',
     state: 'Maharashtra',
@@ -89,8 +89,8 @@ const DEFAULT_COMMUNITIES = [
     pin: '4444',
     kycStatus: 'Pending KYC',
     members: [
-      { id: 'M41', name: 'Haji Yusuf Merchant', phone: '+91 98201 10293', education: 'B.A. (Textile Trader)', designation: 'Mohalla Head / Chapter Sadr', status: 'Mohalla Head' },
-      { id: 'M42', name: 'Bilal Shaikh', phone: '+91 98204 55109', education: 'M.Com (Mumbai University)', designation: 'Paid Mohalla Fellow (Full Triage)', status: 'Paid Fellow' },
+      { id: 'M41', name: 'Haji Yusuf Merchant', phone: '+91 98201 10293', education: 'B.A. (Textile Trader)', designation: 'Community Head / Center Sadr', status: 'Community Head' },
+      { id: 'M42', name: 'Bilal Shaikh', phone: '+91 98204 55109', education: 'M.Com (Mumbai University)', designation: 'Paid Community Fellow (Full Triage)', status: 'Paid Fellow' },
       { id: 'M43', name: 'Adv. Sameer Pathan', phone: '+91 98672 31094', education: 'B.L.S. LL.B.', designation: 'Community Legal Paralegal', status: 'Paid Fellow' },
       { id: 'M44', name: 'Dr. Nilofer Ansari', phone: '+91 98219 44812', education: 'BHMS', designation: 'Medical & Hospital Desk Coordinator', status: 'Active Volunteer' },
       { id: 'M45', name: 'Sadiya Momin', phone: '+91 98921 77401', education: 'M.Sc. IT', designation: 'Haqdar Govt Schemes Coordinator', status: 'Active Volunteer' }
@@ -103,7 +103,7 @@ const DEFAULT_COMMUNITIES = [
 
 const LEDGER_ENTRIES = [
   { date: '2026-11-30', chapter: 'Batla House (Delhi)', item: 'Monthly Ration Kits (18 Zakat-eligible widows)', fund: 'ZAKAT', amount: 45000 },
-  { date: '2026-11-29', chapter: 'Khidmat-e-Khalq HQ (CSR)', item: 'Nov Stipends — 4 Paid Mohalla Fellows & Paralegals', fund: 'SADAQAH', amount: 32000 },
+  { date: '2026-11-29', chapter: 'Takaful India HQ (CSR)', item: 'Nov Stipends — 4 Paid Community Fellows & Paralegals', fund: 'SADAQAH', amount: 32000 },
   { date: '2026-11-28', chapter: 'Kausa Mumbra (MH)', item: 'Emergency Dialysis & Diagnostic Vouchers (6 patients)', fund: 'ZAKAT', amount: 28500 },
   { date: '2026-11-27', chapter: 'Kishanganj (Bihar)', item: 'Friday Haqdar Camp Portable Printer & Internet Kit', fund: 'SADAQAH', amount: 9200 },
   { date: '2026-11-25', chapter: 'Maulviganj Lucknow (UP)', item: 'District Court Bail & Legal Aid Clinic Retainer', fund: 'SADAQAH', amount: 15000 },
@@ -135,7 +135,7 @@ function saveData() {
 }
 
 function resetDemoData() {
-  if (confirm('Reset all Mohalla chapters, rosters, and needs back to default demo data?')) {
+  if (confirm('Reset all Community centers, rosters, and needs back to default demo data?')) {
     communities = JSON.parse(JSON.stringify(DEFAULT_COMMUNITIES));
     unlockedChapters.clear();
     saveData();
@@ -153,14 +153,14 @@ function showToast(msg) {
   setTimeout(() => toast.classList.add('hidden'), 2800);
 }
 
-// Central NGO Admin Mode (for approving self-registered Mohalla Heads)
+// Central NGO Admin Mode (for approving self-registered Community Heads)
 function toggleCentralAdminMode() {
   centralAdminMode = !centralAdminMode;
   const btn = document.getElementById('adminModeBtn');
   if (centralAdminMode) {
     btn.innerHTML = '<i class="fa-solid fa-user-shield mr-1 text-amber-300"></i>Central NGO Admin: ON';
     btn.classList.add('bg-amber-500/20', 'border-amber-400', 'text-amber-200');
-    showToast('Central NGO Admin mode enabled — you can now verify Mohalla KYC');
+    showToast('Central NGO Admin mode enabled — you can now verify Community KYC');
   } else {
     btn.innerHTML = '<i class="fa-solid fa-user-shield mr-1"></i>Central NGO Admin: OFF';
     btn.classList.remove('bg-amber-500/20', 'border-amber-400', 'text-amber-200');
@@ -201,14 +201,14 @@ function renderDirectoryKPIs() {
 
   document.getElementById('directory-kpis').innerHTML = `
     <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-      <div class="text-xs font-semibold text-slate-500">Self-Registered Chapters</div>
+      <div class="text-xs font-semibold text-slate-500">Self-Registered Centers</div>
       <div class="text-2xl font-bold text-slate-900 mt-1">${totalAccounts}</div>
       <div class="text-[11px] text-emerald-700 font-medium mt-1">${verifiedCount} Central KYC Verified</div>
     </div>
     <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-      <div class="text-xs font-semibold text-slate-500">Ansar Volunteers &amp; Fellows</div>
+      <div class="text-xs font-semibold text-slate-500">Takaful Volunteers &amp; Fellows</div>
       <div class="text-2xl font-bold text-slate-900 mt-1">${totalVolunteers}</div>
-      <div class="text-[11px] text-sky-700 font-medium mt-1">Mohalla Heads &amp; Ground Teams</div>
+      <div class="text-[11px] text-sky-700 font-medium mt-1">Community Heads &amp; Ground Teams</div>
     </div>
     <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
       <div class="text-xs font-semibold text-slate-500">Active Khidmat Cases</div>
@@ -243,7 +243,7 @@ function renderCommunityCards() {
 
   const grid = document.getElementById('community-cards-grid');
   if (filtered.length === 0) {
-    grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">No Mohalla chapters match your filter. Click <strong>Register Your Mohalla (Head Self-Signup)</strong> to create one.</div>`;
+    grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">No Community centers match your filter. Click <strong>Register Your Community (Head Self-Signup)</strong> to create one.</div>`;
     return;
   }
 
@@ -261,24 +261,24 @@ function renderCommunityCards() {
               <span class="text-[11px] font-semibold text-slate-500 ml-1.5">${c.city}, ${c.state}</span>
             </div>
             ${isVerified
-              ? `<span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-circle-check mr-1"></i>Verified Chapter</span>`
+              ? `<span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-circle-check mr-1"></i>Verified Center</span>`
               : `<span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-clock mr-1"></i>Pending Central KYC</span>`
             }
           </div>
           <h3 class="text-lg font-bold text-slate-900 group-hover:text-emerald-800 transition mt-2.5">${c.name}</h3>
           <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-mosque text-emerald-700 mr-1.5"></i>${c.anchor}</p>
-          <p class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-user-tie text-slate-400 mr-1.5"></i>Mohalla Head: <strong class="text-slate-800">${c.headName || 'Chapter Lead'}</strong></p>
+          <p class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-user-tie text-slate-400 mr-1.5"></i>Community Head: <strong class="text-slate-800">${c.headName || 'Center Lead'}</strong></p>
         </div>
 
         <div class="mt-4 pt-4 border-t border-slate-100 space-y-3">
           <div class="flex items-center justify-between text-xs">
-            <span class="text-slate-600"><strong class="text-slate-900">${c.members.length}</strong> Ansar Members</span>
+            <span class="text-slate-600"><strong class="text-slate-900">${c.members.length}</strong> Takaful Members</span>
             <span class="text-slate-600"><strong class="text-amber-700">${openCount}</strong> Open Needs</span>
             <span class="font-bold text-emerald-800">₹${Number(c.zakatBalance).toLocaleString('en-IN')}</span>
           </div>
           <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2 text-[11px] text-slate-600">
             <span class="truncate pr-2"><strong class="text-slate-700">Roster:</strong> ${previewMembers || 'No members yet'}${c.members.length > 3 ? ` +${c.members.length - 3} more` : ''}</span>
-            <span class="font-bold text-emerald-800 shrink-0 group-hover:translate-x-0.5 transition">Open Chapter <i class="fa-solid fa-arrow-right ml-1"></i></span>
+            <span class="font-bold text-emerald-800 shrink-0 group-hover:translate-x-0.5 transition">Open Center <i class="fa-solid fa-arrow-right ml-1"></i></span>
           </div>
         </div>
       </div>
@@ -293,14 +293,14 @@ function isChapterAuthorized(c) {
 
 function verifyChapterAccess(c) {
   if (isChapterAuthorized(c)) return true;
-  const entered = prompt(`Enter 4-Digit Chapter PIN set by Mohalla Head (${c.headName}) to edit "${c.name}":\n(Demo PINs: 1111, 2222, 3333, 4444 — or toggle Central Admin mode at top)`);
+  const entered = prompt(`Enter 4-Digit Center PIN set by Community Head (${c.headName}) to edit "${c.name}":\n(Demo PINs: 1111, 2222, 3333, 4444 — or toggle Central Admin mode at top)`);
   if (entered === c.pin) {
     unlockedChapters.add(c.id);
     renderActiveCommunity();
-    showToast('Chapter unlocked for Mohalla Head editing');
+    showToast('Center unlocked for Community Head editing');
     return true;
   } else if (entered !== null) {
-    alert('Incorrect Chapter PIN. Only the Mohalla Head or Central NGO Admin can edit this chapter.');
+    alert('Incorrect Center PIN. Only the Community Head or Central NGO Admin can edit this center.');
   }
   return false;
 }
@@ -311,7 +311,7 @@ function toggleChapterLock() {
   if (unlockedChapters.has(c.id)) {
     unlockedChapters.delete(c.id);
     renderActiveCommunity();
-    showToast('Chapter locked (View-Only mode)');
+    showToast('Center locked (View-Only mode)');
   } else {
     verifyChapterAccess(c);
   }
@@ -323,7 +323,7 @@ function toggleCentralVerification() {
   c.kycStatus = c.kycStatus === 'Verified' ? 'Pending KYC' : 'Verified';
   saveData();
   renderActiveCommunity();
-  showToast(`Chapter marked as ${c.kycStatus}`);
+  showToast(`Center marked as ${c.kycStatus}`);
 }
 
 function openCommunityAccount(id) {
@@ -359,15 +359,15 @@ function renderActiveCommunity() {
   document.getElementById('detail-state-badge').textContent = `${c.city}, ${c.state}`;
 
   const kycBadge = document.getElementById('detail-kyc-badge');
-  kycBadge.textContent = isVerified ? 'Verified Chapter' : 'Pending Central KYC';
+  kycBadge.textContent = isVerified ? 'Verified Center' : 'Pending Central KYC';
   kycBadge.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${isVerified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
 
   const lockBtn = document.getElementById('detail-lock-btn');
   if (authorized) {
-    lockBtn.innerHTML = '<i class="fa-solid fa-lock-open mr-1"></i>Mohalla Head Unlocked';
+    lockBtn.innerHTML = '<i class="fa-solid fa-lock-open mr-1"></i>Community Head Unlocked';
     lockBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-800 transition';
   } else {
-    lockBtn.innerHTML = '<i class="fa-solid fa-lock mr-1"></i>Unlock with Chapter PIN';
+    lockBtn.innerHTML = '<i class="fa-solid fa-lock mr-1"></i>Unlock with Center PIN';
     lockBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 transition';
   }
 
@@ -382,7 +382,7 @@ function renderActiveCommunity() {
   }
 
   document.getElementById('detail-anchor-info').innerHTML = `<i class="fa-solid fa-mosque text-emerald-700 mr-1.5"></i>Anchor Hub: <strong>${c.anchor}</strong>`;
-  document.getElementById('detail-head-info').innerHTML = `<i class="fa-solid fa-user-tie mr-1.5"></i>Self-Registered by Mohalla Head: <strong>${c.headName}</strong> (${c.headPhone})`;
+  document.getElementById('detail-head-info').innerHTML = `<i class="fa-solid fa-user-tie mr-1.5"></i>Self-Registered by Community Head: <strong>${c.headName}</strong> (${c.headPhone})`;
   document.getElementById('detail-stat-members').textContent = c.members.length;
   document.getElementById('detail-stat-open').textContent = openNeeds;
   document.getElementById('detail-stat-balance').textContent = `₹${Number(c.zakatBalance).toLocaleString('en-IN')}`;
@@ -391,7 +391,7 @@ function renderActiveCommunity() {
   const assignSelect = document.getElementById('needAssignedTo');
   assignSelect.innerHTML = c.members.length > 0
     ? c.members.map(m => `<option value="${m.name}">Assign: ${m.name}</option>`).join('')
-    : '<option value="Mohalla Head">Assign: Mohalla Head</option>';
+    : '<option value="Community Head">Assign: Community Head</option>';
 
   renderMembersTable(c);
   renderNeedsList(c);
@@ -400,12 +400,12 @@ function renderActiveCommunity() {
 function renderMembersTable(c) {
   const tbody = document.getElementById('detail-members-tbody');
   if (c.members.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-500">No volunteers added yet. Click <strong>Add Volunteer / Member</strong> to build this Mohalla's 5–10 person roster.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-500">No volunteers added yet. Click <strong>Add Volunteer / Member</strong> to build this Community's 5–10 person roster.</td></tr>`;
     return;
   }
 
   tbody.innerHTML = c.members.map((m, idx) => {
-    const badgeClass = m.status === 'Mohalla Head'
+    const badgeClass = m.status === 'Community Head'
       ? 'bg-purple-100 text-purple-900'
       : m.status === 'Paid Fellow'
         ? 'bg-emerald-100 text-emerald-800'
@@ -476,7 +476,7 @@ function renderNeedsList(c) {
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">${n.details}</p>
           <div class="text-[11px] text-slate-500">
-            Assigned Ansar: <strong class="text-slate-700">${n.assignedTo}</strong>
+            Assigned Volunteer: <strong class="text-slate-700">${n.assignedTo}</strong>
             ${Number(n.amount) > 0 ? ` · Est. Support: <strong class="text-emerald-800">₹${Number(n.amount).toLocaleString('en-IN')}</strong>` : ''}
           </div>
         </div>
@@ -530,7 +530,7 @@ function addCommunityNeed(e) {
   saveData();
   e.target.reset();
   renderActiveCommunity();
-  showToast('Added to Mohalla Khidmat Desk');
+  showToast('Added to Community Khidmat Desk');
 }
 
 function updateNeedStatus(needId, newStatus) {
@@ -557,7 +557,7 @@ function deleteNeed(needId) {
   showToast('Need entry removed');
 }
 
-// Modal 1: Mohalla Head Self-Registration
+// Modal 1: Community Head Self-Registration
 function openNewCommunityModal() {
   document.getElementById('newCommunityModal').classList.remove('hidden');
 }
@@ -575,7 +575,7 @@ function createCommunityAccount(e) {
   const headEducation = document.getElementById('headEducation').value.trim();
   const headPin = document.getElementById('headPin').value.trim();
 
-  const newId = `AM-${codePrefix}-${String(communities.length + 1).padStart(2, '0')}`;
+  const newId = `TI-${codePrefix}-${String(communities.length + 1).padStart(2, '0')}`;
   const newAcc = {
     id: newId,
     name: document.getElementById('newMohallaName').value.trim(),
@@ -594,32 +594,32 @@ function createCommunityAccount(e) {
         name: headName,
         phone: headPhone,
         education: headEducation,
-        designation: 'Mohalla Head / Chapter Sadr',
-        status: 'Mohalla Head'
+        designation: 'Community Head / Center Sadr',
+        status: 'Community Head'
       }
     ],
     needs: []
   };
 
   communities.unshift(newAcc);
-  unlockedChapters.add(newId); // Auto-unlock for the Mohalla Head who just registered it
+  unlockedChapters.add(newId); // Auto-unlock for the Community Head who just registered it
   saveData();
   populateStateFilter();
   closeNewCommunityModal();
   e.target.reset();
   openCommunityAccount(newAcc.id);
-  showToast(`Chapter created! Save your PIN (${headPin}) to manage your roster.`);
+  showToast(`Center created! Save your PIN (${headPin}) to manage your roster.`);
 }
 
 function deleteCurrentCommunity() {
   const c = getActiveCommunity();
   if (!c || !verifyChapterAccess(c)) return;
-  if (confirm(`Delete Mohalla chapter "${c.name}" and its roster?`)) {
+  if (confirm(`Delete Community center "${c.name}" and its roster?`)) {
     communities = communities.filter(item => item.id !== c.id);
     saveData();
     populateStateFilter();
     closeCommunityAccount();
-    showToast('Mohalla chapter deleted');
+    showToast('Community center deleted');
   }
 }
 
@@ -643,7 +643,7 @@ function openMemberModal(memberId = null) {
 
   if (memberId) {
     const m = c.members.find(item => item.id === memberId);
-    document.getElementById('memberModalTitle').textContent = 'Edit Ansar Volunteer / Fellow';
+    document.getElementById('memberModalTitle').textContent = 'Edit Takaful Volunteer / Fellow';
     document.getElementById('editMemberId').value = m.id;
     document.getElementById('memberName').value = m.name;
     document.getElementById('memberPhone').value = m.phone;
@@ -651,7 +651,7 @@ function openMemberModal(memberId = null) {
     document.getElementById('memberDesignation').value = m.designation;
     document.getElementById('memberStatus').value = m.status;
   } else {
-    document.getElementById('memberModalTitle').textContent = 'Add Ansar Volunteer / Fellow';
+    document.getElementById('memberModalTitle').textContent = 'Add Takaful Volunteer / Fellow';
     document.getElementById('editMemberId').value = '';
     document.getElementById('memberName').value = '';
     document.getElementById('memberPhone').value = '';
@@ -684,7 +684,7 @@ function saveMember(e) {
     showToast('Member details updated');
   } else {
     c.members.push(payload);
-    showToast('Added to Mohalla roster');
+    showToast('Added to Community roster');
   }
 
   saveData();
@@ -695,7 +695,7 @@ function saveMember(e) {
 function removeMember(memberId) {
   const c = getActiveCommunity();
   if (!c || !verifyChapterAccess(c)) return;
-  if (confirm('Remove this volunteer from the Mohalla roster?')) {
+  if (confirm('Remove this volunteer from the Community roster?')) {
     c.members = c.members.filter(m => m.id !== memberId);
     saveData();
     renderActiveCommunity();
