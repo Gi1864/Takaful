@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'takaful_india_community_v3';
+const STORAGE_KEY = 'takaful_india_community_v4';
 
 const DEFAULT_COMMUNITIES = [
   {
@@ -8,11 +8,25 @@ const DEFAULT_COMMUNITIES = [
     state: 'Delhi',
     anchor: 'Noor Masjid Welfare Room, Jamia Nagar',
     households: 480,
+    profile: {
+      graduates: 145,
+      doctors: 12,
+      bpl: 85,
+      widows: 24,
+      professionals: 38,
+      customLabel: 'College Students',
+      customValue: 110,
+      notes: 'Active youth mentorship network; priority on Ayushman Bharat cards and widow monthly ration support.'
+    },
     zakatBalance: 142500,
     headName: 'Maulana Salman Nadwi',
     headPhone: '+91 99581 12098',
     pin: '1111',
     kycStatus: 'Verified',
+    happenings: [
+      { id: 'H-101', title: 'Friday Haqdar Camp: 28 Ayushman & e-Shram Cards Processed', type: 'Haqdar & Education Camp', date: '2026-11-29', details: 'Conducted after Jumu’ah at Noor Masjid Welfare Room with 4 student volunteers assisting elderly residents.' },
+      { id: 'H-102', title: 'Monthly Zakat Ration Kit Distribution Completed', type: 'Welfare & Ration Drive', date: '2026-11-25', details: 'Delivered 18 dry-ration kits directly to verified widow households without public photography.' }
+    ],
     members: [
       { id: 'M1', name: 'Maulana Salman Nadwi', phone: '+91 99581 12098', education: 'Alimiyat & Fazil (Nadwatul Ulama)', designation: 'Community Head / Center Sadr', status: 'Community Head' },
       { id: 'M2', name: 'Zaid Siddiqui', phone: '+91 98114 22910', education: 'M.A. Social Work (Jamia)', designation: 'Paid Community Fellow (Full Triage)', status: 'Paid Fellow' },
@@ -35,11 +49,24 @@ const DEFAULT_COMMUNITIES = [
     state: 'Bihar',
     anchor: 'Markazi Masjid Community Hall, Kishanganj',
     households: 420,
+    profile: {
+      graduates: 64,
+      doctors: 5,
+      bpl: 112,
+      widows: 31,
+      professionals: 22,
+      customLabel: 'Artisan / Tailor Families',
+      customValue: 48,
+      notes: 'Focus on Bihar Vridhjan Pension linkage, NSP scholarships, and Qard-e-Hasana micro-support for local artisans.'
+    },
     zakatBalance: 96000,
     headName: 'Master Rafiqul Islam',
     headPhone: '+91 94318 20941',
     pin: '2222',
     kycStatus: 'Verified',
+    happenings: [
+      { id: 'H-201', title: 'Free General Health & Diabetes Screening Camp', type: 'Medical & Health Camp', date: '2026-11-27', details: 'Dr. Shamim Akhtar & local pharmacists screened 95 senior citizens and distributed generic medicines.' }
+    ],
     members: [
       { id: 'M21', name: 'Master Rafiqul Islam', phone: '+91 94318 20941', education: 'M.Sc. (Retd. Headmaster)', designation: 'Community Head / Center Sadr', status: 'Community Head' },
       { id: 'M22', name: 'Kamran Alam', phone: '+91 94312 88410', education: 'M.A. Economics', designation: 'Paid Community Fellow (Full Triage)', status: 'Paid Fellow' },
@@ -60,11 +87,24 @@ const DEFAULT_COMMUNITIES = [
     state: 'Uttar Pradesh',
     anchor: 'Chhoti Masjid Reading Room, Maulviganj',
     households: 510,
+    profile: {
+      graduates: 98,
+      doctors: 7,
+      bpl: 130,
+      widows: 29,
+      professionals: 31,
+      customLabel: 'Chikankari Artisans',
+      customValue: 165,
+      notes: 'Artisan cooperative support, legal aid clinic for small shopkeepers, and evening reading room for students.'
+    },
     zakatBalance: 185000,
     headName: 'Hamza Rizvi',
     headPhone: '+91 94150 78123',
     pin: '3333',
     kycStatus: 'Verified',
+    happenings: [
+      { id: 'H-301', title: 'Legal Rights & Zero FIR Paralegal Workshop', type: 'Legal Aid & Peace Meeting', date: '2026-11-28', details: 'Adv. Suhail Ahmad briefed 40 local shopkeepers and youth volunteers on BNSS arrest memo rights and DLSA aid.' }
+    ],
     members: [
       { id: 'M31', name: 'Hamza Rizvi', phone: '+91 94150 78123', education: 'MSW (Lucknow University)', designation: 'Community Head / Center Sadr', status: 'Community Head' },
       { id: 'M32', name: 'Adv. Suhail Ahmad', phone: '+91 98390 44129', education: 'LL.M. Constitutional Law', designation: 'Community Legal Paralegal', status: 'Paid Fellow' },
@@ -83,11 +123,24 @@ const DEFAULT_COMMUNITIES = [
     state: 'Maharashtra',
     anchor: 'Al-Falah Community Center, Kausa',
     households: 620,
+    profile: {
+      graduates: 180,
+      doctors: 16,
+      bpl: 95,
+      widows: 22,
+      professionals: 54,
+      customLabel: 'NSP Scholarship Applicants',
+      customValue: 76,
+      notes: 'Strong pool of doctors & teachers supporting evening tuition and dialysis/medical emergency vouchers.'
+    },
     zakatBalance: 240000,
     headName: 'Haji Yusuf Merchant',
     headPhone: '+91 98201 10293',
     pin: '4444',
     kycStatus: 'Pending KYC',
+    happenings: [
+      { id: 'H-401', title: 'NSP Scholarship Biometric Verification Drive', type: 'Haqdar & Education Camp', date: '2026-11-26', details: 'Verified documents and biometric authentication for 14 undergraduate minority students.' }
+    ],
     members: [
       { id: 'M41', name: 'Haji Yusuf Merchant', phone: '+91 98201 10293', education: 'B.A. (Textile Trader)', designation: 'Community Head / Center Sadr', status: 'Community Head' },
       { id: 'M42', name: 'Bilal Shaikh', phone: '+91 98204 55109', education: 'M.Com (Mumbai University)', designation: 'Paid Community Fellow (Full Triage)', status: 'Paid Fellow' },
@@ -116,11 +169,30 @@ let currentNeedFilter = 'ALL';
 let unlockedChapters = new Set();
 let centralAdminMode = false;
 
+function ensureCommunityDefaults(c) {
+  if (!c.profile) {
+    c.profile = {
+      graduates: 0,
+      doctors: 0,
+      bpl: 0,
+      widows: 0,
+      professionals: 0,
+      customLabel: '',
+      customValue: 0,
+      notes: ''
+    };
+  }
+  if (!Array.isArray(c.happenings)) {
+    c.happenings = [];
+  }
+  return c;
+}
+
 function loadData() {
-  const saved = localStorage.getItem(STORAGE_KEY);
+  const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('takaful_india_community_v3');
   if (saved) {
     try {
-      communities = JSON.parse(saved);
+      communities = JSON.parse(saved).map(ensureCommunityDefaults);
     } catch (e) {
       communities = JSON.parse(JSON.stringify(DEFAULT_COMMUNITIES));
     }
@@ -135,7 +207,7 @@ function saveData() {
 }
 
 function resetDemoData() {
-  if (confirm('Reset all Community centers, rosters, and needs back to default demo data?')) {
+  if (confirm('Reset all Community centers, profiles, happenings, rosters, and needs back to default demo data?')) {
     communities = JSON.parse(JSON.stringify(DEFAULT_COMMUNITIES));
     unlockedChapters.clear();
     saveData();
@@ -153,7 +225,7 @@ function showToast(msg) {
   setTimeout(() => toast.classList.add('hidden'), 2800);
 }
 
-// Central NGO Admin Mode (for approving self-registered Community Heads)
+// Central NGO Admin Mode
 function toggleCentralAdminMode() {
   centralAdminMode = !centralAdminMode;
   const btn = document.getElementById('adminModeBtn');
@@ -248,9 +320,10 @@ function renderCommunityCards() {
   }
 
   grid.innerHTML = filtered.map(c => {
+    ensureCommunityDefaults(c);
     const openCount = c.needs.filter(n => n.status !== 'Resolved').length;
     const isVerified = c.kycStatus === 'Verified';
-    const previewMembers = c.members.slice(0, 3).map(m => m.name).join(', ');
+    const latestHap = c.happenings[0];
 
     return `
       <div onclick="openCommunityAccount('${c.id}')" class="bg-white rounded-2xl border border-slate-200 hover:border-emerald-600 p-5 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between group">
@@ -268,17 +341,28 @@ function renderCommunityCards() {
           <h3 class="text-lg font-bold text-slate-900 group-hover:text-emerald-800 transition mt-2.5">${c.name}</h3>
           <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-mosque text-emerald-700 mr-1.5"></i>${c.anchor}</p>
           <p class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-user-tie text-slate-400 mr-1.5"></i>Community Head: <strong class="text-slate-800">${c.headName || 'Center Lead'}</strong></p>
+
+          <!-- Mini Profile Pills -->
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="text-[10px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">${c.households} Households</span>
+            <span class="text-[10px] font-semibold bg-sky-50 text-sky-800 px-2 py-0.5 rounded-md">${c.profile.graduates} Graduates</span>
+            <span class="text-[10px] font-semibold bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded-md">${c.profile.doctors} Doctors</span>
+            <span class="text-[10px] font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded-md">${c.profile.bpl} BPL</span>
+          </div>
         </div>
 
-        <div class="mt-4 pt-4 border-t border-slate-100 space-y-3">
+        <div class="mt-4 pt-4 border-t border-slate-100 space-y-2.5">
           <div class="flex items-center justify-between text-xs">
-            <span class="text-slate-600"><strong class="text-slate-900">${c.members.length}</strong> Takaful Members</span>
+            <span class="text-slate-600"><strong class="text-slate-900">${c.members.length}</strong> Volunteers</span>
             <span class="text-slate-600"><strong class="text-amber-700">${openCount}</strong> Open Needs</span>
             <span class="font-bold text-emerald-800">₹${Number(c.zakatBalance).toLocaleString('en-IN')}</span>
           </div>
           <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2 text-[11px] text-slate-600">
-            <span class="truncate pr-2"><strong class="text-slate-700">Roster:</strong> ${previewMembers || 'No members yet'}${c.members.length > 3 ? ` +${c.members.length - 3} more` : ''}</span>
-            <span class="font-bold text-emerald-800 shrink-0 group-hover:translate-x-0.5 transition">Open Center <i class="fa-solid fa-arrow-right ml-1"></i></span>
+            <span class="truncate pr-2">
+              <strong class="text-emerald-800"><i class="fa-solid fa-bullhorn mr-1"></i>Latest:</strong>
+              ${latestHap ? latestHap.title : 'No happenings logged yet'}
+            </span>
+            <span class="font-bold text-emerald-800 shrink-0 group-hover:translate-x-0.5 transition">Open <i class="fa-solid fa-arrow-right ml-1"></i></span>
           </div>
         </div>
       </div>
@@ -331,6 +415,8 @@ function openCommunityAccount(id) {
   currentNeedFilter = 'ALL';
   document.getElementById('community-directory-view').classList.add('hidden');
   document.getElementById('community-detail-view').classList.remove('hidden');
+  const hapDateInput = document.getElementById('hapDate');
+  if (hapDateInput) hapDateInput.value = new Date().toISOString().split('T')[0];
   renderActiveCommunity();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -343,7 +429,8 @@ function closeCommunityAccount() {
 }
 
 function getActiveCommunity() {
-  return communities.find(c => c.id === activeCommunityId);
+  const c = communities.find(c => c.id === activeCommunityId);
+  return c ? ensureCommunityDefaults(c) : null;
 }
 
 function renderActiveCommunity() {
@@ -388,6 +475,9 @@ function renderActiveCommunity() {
   document.getElementById('detail-stat-balance').textContent = `₹${Number(c.zakatBalance).toLocaleString('en-IN')}`;
   document.getElementById('detail-households-info').innerHTML = `<i class="fa-solid fa-house-user text-slate-400 mr-1.5"></i>Coverage Area: <strong>${c.households} Households</strong> · Non-cash vendor/DBT relief protocol`;
 
+  renderProfileMetrics(c);
+  renderHappeningsList(c);
+
   const assignSelect = document.getElementById('needAssignedTo');
   assignSelect.innerHTML = c.members.length > 0
     ? c.members.map(m => `<option value="${m.name}">Assign: ${m.name}</option>`).join('')
@@ -397,10 +487,149 @@ function renderActiveCommunity() {
   renderNeedsList(c);
 }
 
+// Render Center Profile Metrics
+function renderProfileMetrics(c) {
+  const p = c.profile;
+  const metrics = [
+    { label: 'Households', val: c.households, icon: 'fa-house-chimney', color: 'text-slate-800' },
+    { label: 'Graduates', val: p.graduates, icon: 'fa-graduation-cap', color: 'text-sky-800' },
+    { label: 'Doctors', val: p.doctors, icon: 'fa-user-doctor', color: 'text-emerald-800' },
+    { label: 'BPL Families', val: p.bpl, icon: 'fa-hand-holding-heart', color: 'text-amber-800' },
+    { label: 'Widows / Orphans', val: p.widows, icon: 'fa-people-roof', color: 'text-rose-800' },
+    {
+      label: p.customLabel ? p.customLabel : 'Lawyers / Teachers',
+      val: p.customLabel ? p.customValue : p.professionals,
+      icon: 'fa-briefcase',
+      color: 'text-purple-800'
+    }
+  ];
+
+  document.getElementById('detail-profile-metrics').innerHTML = metrics.map(m => `
+    <div class="bg-white border border-slate-200 rounded-xl px-3 py-2.5">
+      <div class="text-[11px] font-semibold text-slate-500 truncate" title="${m.label}">
+        <i class="fa-solid ${m.icon} mr-1 text-slate-400"></i>${m.label}
+      </div>
+      <div class="text-lg font-bold ${m.color} mt-0.5">${Number(m.val || 0).toLocaleString('en-IN')}</div>
+    </div>
+  `).join('');
+
+  const notesEl = document.getElementById('detail-profile-notes');
+  if (p.notes && p.notes.trim()) {
+    notesEl.textContent = `Community Focus: ${p.notes}`;
+    notesEl.classList.remove('hidden');
+  } else {
+    notesEl.classList.add('hidden');
+  }
+}
+
+// Modal 3: Update Community Profile
+function openProfileModal() {
+  const c = getActiveCommunity();
+  if (!c || !verifyChapterAccess(c)) return;
+
+  const p = c.profile;
+  document.getElementById('profHouseholds').value = c.households ?? 0;
+  document.getElementById('profGraduates').value = p.graduates ?? 0;
+  document.getElementById('profDoctors').value = p.doctors ?? 0;
+  document.getElementById('profBpl').value = p.bpl ?? 0;
+  document.getElementById('profWidows').value = p.widows ?? 0;
+  document.getElementById('profProfessionals').value = p.professionals ?? 0;
+  document.getElementById('profCustomLabel').value = p.customLabel || '';
+  document.getElementById('profCustomValue').value = p.customValue ?? '';
+  document.getElementById('profNotes').value = p.notes || '';
+
+  document.getElementById('profileModal').classList.remove('hidden');
+}
+
+function closeProfileModal() {
+  document.getElementById('profileModal').classList.add('hidden');
+}
+
+function saveCommunityProfile(e) {
+  e.preventDefault();
+  const c = getActiveCommunity();
+  if (!c) return;
+
+  c.households = Number(document.getElementById('profHouseholds').value || 0);
+  c.profile = {
+    graduates: Number(document.getElementById('profGraduates').value || 0),
+    doctors: Number(document.getElementById('profDoctors').value || 0),
+    bpl: Number(document.getElementById('profBpl').value || 0),
+    widows: Number(document.getElementById('profWidows').value || 0),
+    professionals: Number(document.getElementById('profProfessionals').value || 0),
+    customLabel: document.getElementById('profCustomLabel').value.trim(),
+    customValue: Number(document.getElementById('profCustomValue').value || 0),
+    notes: document.getElementById('profNotes').value.trim()
+  };
+
+  saveData();
+  closeProfileModal();
+  renderActiveCommunity();
+  showToast('Center profile & demographics updated');
+}
+
+// Happenings Functions
+function renderHappeningsList(c) {
+  const container = document.getElementById('detail-happenings-list');
+  if (!c.happenings || c.happenings.length === 0) {
+    container.innerHTML = `<div class="text-center py-6 text-xs text-slate-500 border border-dashed border-slate-200 rounded-xl">No center happenings posted yet. Use the form above to share updates from your Community Center.</div>`;
+    return;
+  }
+
+  container.innerHTML = c.happenings.map(h => `
+    <div class="border border-slate-200 rounded-xl p-4 bg-white hover:border-emerald-300 transition flex items-start justify-between gap-3">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full">${h.type}</span>
+          <span class="text-[11px] font-mono text-slate-500"><i class="fa-regular fa-calendar mr-1"></i>${h.date}</span>
+        </div>
+        <h4 class="text-sm font-bold text-slate-900 pt-0.5">${h.title}</h4>
+        <p class="text-xs text-slate-600 leading-relaxed">${h.details}</p>
+      </div>
+      <button onclick="deleteHappening('${h.id}')" title="Delete Update" class="text-slate-400 hover:text-rose-600 p-1.5 shrink-0">
+        <i class="fa-solid fa-trash-can text-xs"></i>
+      </button>
+    </div>
+  `).join('');
+}
+
+function addCommunityHappening(e) {
+  e.preventDefault();
+  const c = getActiveCommunity();
+  if (!c || !verifyChapterAccess(c)) return;
+
+  const newHap = {
+    id: 'H-' + Date.now(),
+    title: document.getElementById('hapTitle').value.trim(),
+    type: document.getElementById('hapType').value,
+    date: document.getElementById('hapDate').value || new Date().toISOString().split('T')[0],
+    details: document.getElementById('hapDetails').value.trim()
+  };
+
+  c.happenings.unshift(newHap);
+  saveData();
+  e.target.reset();
+  document.getElementById('hapDate').value = new Date().toISOString().split('T')[0];
+  renderActiveCommunity();
+  showToast('Center happening published');
+}
+
+function deleteHappening(hapId) {
+  const c = getActiveCommunity();
+  if (!c || !verifyChapterAccess(c)) return;
+  if (confirm('Remove this happening update?')) {
+    c.happenings = c.happenings.filter(h => h.id !== hapId);
+    saveData();
+    renderActiveCommunity();
+    showToast('Update removed');
+  }
+}
+
+// Members Table
 function renderMembersTable(c) {
   const tbody = document.getElementById('detail-members-tbody');
   if (c.members.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-500">No volunteers added yet. Click <strong>Add Volunteer / Member</strong> to build this Community's 5–10 person roster.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-500">No volunteers added yet. Click <strong>Add Volunteer / Member</strong> to build this Community's roster.</td></tr>`;
     return;
   }
 
@@ -582,12 +811,31 @@ function createCommunityAccount(e) {
     city: document.getElementById('newMohallaCity').value.trim(),
     state,
     anchor: document.getElementById('newMohallaAnchor').value.trim(),
-    households: Number(document.getElementById('newMohallaHouseholds').value || 300),
+    households: Number(document.getElementById('newMohallaHouseholds').value || 350),
+    profile: {
+      graduates: Number(document.getElementById('newGraduates')?.value || 0),
+      doctors: Number(document.getElementById('newDoctors')?.value || 0),
+      bpl: Number(document.getElementById('newBpl')?.value || 0),
+      widows: Number(document.getElementById('newWidows')?.value || 0),
+      professionals: 0,
+      customLabel: '',
+      customValue: 0,
+      notes: ''
+    },
     zakatBalance: Number(document.getElementById('newMohallaBalance').value || 0),
     headName,
     headPhone,
     pin: headPin,
     kycStatus: 'Pending KYC',
+    happenings: [
+      {
+        id: 'H-INIT-' + Date.now(),
+        title: 'Community Center Registered on Takaful India Network',
+        type: 'General Announcement',
+        date: new Date().toISOString().split('T')[0],
+        details: `Center initialized by ${headName} at ${document.getElementById('newMohallaAnchor').value.trim()}.`
+      }
+    ],
     members: [
       {
         id: 'M-HEAD-' + Date.now(),
@@ -602,13 +850,13 @@ function createCommunityAccount(e) {
   };
 
   communities.unshift(newAcc);
-  unlockedChapters.add(newId); // Auto-unlock for the Community Head who just registered it
+  unlockedChapters.add(newId);
   saveData();
   populateStateFilter();
   closeNewCommunityModal();
   e.target.reset();
   openCommunityAccount(newAcc.id);
-  showToast(`Center created! Save your PIN (${headPin}) to manage your roster.`);
+  showToast(`Center created! Save your PIN (${headPin}) to manage your center.`);
 }
 
 function deleteCurrentCommunity() {
